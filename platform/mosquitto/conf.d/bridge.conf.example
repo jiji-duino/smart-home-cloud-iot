@@ -1,0 +1,18 @@
+# Pont Mosquitto local <-> EMQX Cloud
+# Copier en "bridge.conf" (ignoré par git), mettre le vrai mot de passe, puis :
+#   docker compose restart mosquitto
+# Mosquitto ne charge que les fichiers *.conf de ce dossier : ce fichier .example est ignoré.
+
+connection emqx
+address xxxxxxxx.ala.eu-central-1.emqxsl.com:8883
+bridge_cafile /mosquitto/config/certs/emqx-ca.crt
+bridge_protocol_version mqttv311
+remote_clientid mosquitto-bridge-01
+remote_username bridge_user
+remote_password CHANGEZ_MOI
+cleansession true
+# Si EMQX refuse la connexion du pont :
+#try_private false
+
+# home/... (local)  <->  sh/home/... (EMQX, utilisé par l'ESP32 dans Wokwi)
+topic # both 1 home/ sh/home/

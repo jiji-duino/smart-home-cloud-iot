@@ -1,0 +1,11 @@
+# Secrets : jamais dans git
+.env
+**/.env
+firmware/secrets.h
+platform/mosquitto/conf.d/bridge.conf
+
+# Divers
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

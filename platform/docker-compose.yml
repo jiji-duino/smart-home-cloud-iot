@@ -1,0 +1,63 @@
+# Stack de la plateforme : MySQL + Mosquitto local (avec pont EMQX) + Node-RED
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD manquant dans .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-smarthome}
+      MYSQL_USER: ${MYSQL_USER:-smarthome}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD manquant dans .env}
+      TZ: UTC
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "1884:1883"
+    volumes:
+      - ./mosquitto:/mosquitto/config:ro
+      - mosquitto_data:/mosquitto/data
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h localhost -t '$$SYS/#' -C 1 -W 3 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  platform:
+    build: ./nodered
+    restart: unless-stopped
+    ports:
+      - "1881:1880"
+    environment:
+      TZ: UTC
+      MYSQL_USER: ${MYSQL_USER:-smarthome}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD manquant dans .env}
+      HMAC_KEY: ${HMAC_KEY:?HMAC_KEY manquante dans .env}
+      OWNER_PASSWORD: ${OWNER_PASSWORD:?OWNER_PASSWORD manquant dans .env}
+      NR_ADMIN_USER: ${NR_ADMIN_USER:-admin}
+      NR_ADMIN_PASSWORD: ${NR_ADMIN_PASSWORD:?NR_ADMIN_PASSWORD manquant dans .env}
+      NR_DASH_USER: ${NR_DASH_USER:-maison}
+      NR_DASH_PASSWORD: ${NR_DASH_PASSWORD:?NR_DASH_PASSWORD manquant dans .env}
+      CREDENTIAL_SECRET: ${CREDENTIAL_SECRET:?CREDENTIAL_SECRET manquant dans .env}
+    volumes:
+      - nodered_data:/data
+      - ./nodered/settings.js:/data/settings.js:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  mosquitto_data:
+  nodered_data:

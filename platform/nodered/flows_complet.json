@@ -1,0 +1,1256 @@
+[
+ {
+  "id": "broker_local",
+  "type": "mqtt-broker",
+  "name": "Mosquitto local",
+  "broker": "mosquitto",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": ""
+ },
+ {
+  "id": "db_mysql",
+  "type": "MySQLdatabase",
+  "name": "MySQL smarthome",
+  "host": "mysql",
+  "port": "3306",
+  "db": "smarthome",
+  "tz": "",
+  "charset": "UTF8",
+  "credentials": {
+   "user": "${MYSQL_USER}",
+   "password": "${MYSQL_PASSWORD}"
+  }
+ },
+ {
+  "id": "ui_base",
+  "type": "ui-base",
+  "name": "Maison intelligente",
+  "path": "/dashboard",
+  "appIcon": "",
+  "includeClientData": true,
+  "acceptsClientConfig": [
+   "ui-notification",
+   "ui-control"
+  ],
+  "showPathInSidebar": false,
+  "headerContent": "page",
+  "navigationStyle": "default",
+  "titleBarStyle": "default"
+ },
+ {
+  "id": "ui_theme",
+  "type": "ui-theme",
+  "name": "Thème",
+  "colors": {
+   "surface": "#5f6b76",
+   "primary": "#5f6b76",
+   "bgPage": "#eef1f4",
+   "groupBg": "#ffffff",
+   "groupOutline": "#cccccc"
+  },
+  "sizes": {
+   "density": "default",
+   "pagePadding": "12px",
+   "groupGap": "12px",
+   "groupBorderRadius": "4px",
+   "widgetGap": "12px"
+  }
+ },
+ {
+  "id": "pg_home",
+  "type": "ui-page",
+  "name": "Accueil",
+  "ui": "ui_base",
+  "path": "/maison",
+  "icon": "home",
+  "layout": "grid",
+  "theme": "ui_theme",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 1,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "gr_pg_home",
+  "type": "ui-group",
+  "name": "Accueil",
+  "page": "pg_home",
+  "width": "12",
+  "height": "1",
+  "order": 1,
+  "showTitle": false,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "pg_jour",
+  "type": "ui-page",
+  "name": "Journal",
+  "ui": "ui_base",
+  "path": "/journal",
+  "icon": "book-open",
+  "layout": "grid",
+  "theme": "ui_theme",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 2,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "gr_pg_jour",
+  "type": "ui-group",
+  "name": "Journal",
+  "page": "pg_jour",
+  "width": "12",
+  "height": "1",
+  "order": 1,
+  "showTitle": false,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "pg_set",
+  "type": "ui-page",
+  "name": "Paramètres",
+  "ui": "ui_base",
+  "path": "/parametres",
+  "icon": "settings",
+  "layout": "grid",
+  "theme": "ui_theme",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 3,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "gr_pg_set",
+  "type": "ui-group",
+  "name": "Paramètres",
+  "page": "pg_set",
+  "width": "12",
+  "height": "1",
+  "order": 1,
+  "showTitle": false,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "tab_gw",
+  "type": "tab",
+  "label": "Passerelle TEMPORAIRE",
+  "disabled": false,
+  "info": "Remplace la vraie passerelle (paquet 1) : home/... <-> cloud/home/...\nHMAC des cartes, received_at, relais des commandes, du mode et des seuils.\nA désactiver quand la vraie passerelle tourne."
+ },
+ {
+  "id": "g_c1",
+  "type": "comment",
+  "z": "tab_gw",
+  "name": "Objets (home/...) -> cloud/home/... : valide, ajoute received_at, hache l’UID des cartes",
+  "info": "",
+  "x": 360,
+  "y": 40,
+  "wires": []
+ },
+ {
+  "id": "g_c2",
+  "type": "comment",
+  "z": "tab_gw",
+  "name": "Commandes, mode et seuils (cloud/home/...) -> home/... (le pont les envoie ensuite vers EMQX)",
+  "info": "",
+  "x": 380,
+  "y": 330,
+  "wires": []
+ },
+ {
+  "id": "gi_telemetry",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "home/+/+/telemetry",
+  "qos": "0",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 100,
+  "wires": [
+   [
+    "gw_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gi_state",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "home/+/+/state",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 150,
+  "wires": [
+   [
+    "gw_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gi_event",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "home/+/+/event",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 200,
+  "wires": [
+   [
+    "gw_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gi_status",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "home/+/+/status",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 250,
+  "wires": [
+   [
+    "gw_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gw_fn",
+  "type": "function",
+  "z": "tab_gw",
+  "name": "Valider + received_at + HMAC",
+  "func": "const parts = msg.topic.split('/');            // home, piece, appareil, canal\nconst channel = parts[3];\nlet obj;\ntry { obj = JSON.parse(msg.payload); }\ncatch (e) { node.warn('JSON invalide rejeté : ' + msg.topic); node.status({fill:'red',shape:'ring',text:'JSON invalide'}); return null; }\nif (!obj || typeof obj !== 'object' || !obj.id || !obj.values || typeof obj.values !== 'object') {\n  node.warn('Message incomplet rejeté : ' + msg.topic); return null;\n}\nif (parts[2] === 'rfid') {\n  // l'UID brut ne passe jamais : on le remplace par un HMAC-SHA256\n  const key = env.get('HMAC_KEY');\n  const crypto = global.get('crypto');\n  const uid = String(obj.values.uid || '').toUpperCase().replace(/[^0-9A-F]/g, '');\n  if (!key || !crypto || !uid) { node.warn('Carte ignorée (clé HMAC ou UID manquant)'); return null; }\n  obj.values = { uid_hmac: crypto.createHmac('sha256', key).update(uid).digest('hex') };\n}\nobj.received_at = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');\nmsg.topic = 'cloud/' + msg.topic;\nmsg.payload = JSON.stringify(obj);\nmsg.qos = (channel === 'telemetry') ? 0 : 1;\nmsg.retain = (channel === 'state' || channel === 'status');\nnode.status({fill:'green',shape:'dot',text: parts[1] + '/' + parts[2] + '/' + channel});\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 430,
+  "y": 150,
+  "wires": [
+   [
+    "gw_out"
+   ]
+  ]
+ },
+ {
+  "id": "gw_out",
+  "type": "mqtt out",
+  "z": "tab_gw",
+  "name": "vers cloud/home/...",
+  "topic": "",
+  "qos": "",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker_local",
+  "x": 700,
+  "y": 150,
+  "wires": []
+ },
+ {
+  "id": "gc_in1",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "cloud/home/+/+/cmd",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 180,
+  "y": 390,
+  "wires": [
+   [
+    "gc_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gc_in2",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "cloud/home/system/mode",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 180,
+  "y": 440,
+  "wires": [
+   [
+    "gc_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gc_in3",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "cloud/home/system/settings",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 180,
+  "y": 490,
+  "wires": [
+   [
+    "gc_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gc_fn",
+  "type": "function",
+  "z": "tab_gw",
+  "name": "Relayer vers home/...",
+  "func": "try {\n  const o = JSON.parse(msg.payload);\n  if (!o || typeof o.values !== 'object' || o.values === null) throw new Error('incomplet');\n} catch (e) {\n  node.warn('Commande invalide ignorée : ' + msg.topic);\n  return null;\n}\nmsg.topic = msg.topic.replace(/^cloud\\//, '');\nmsg.qos = 1;\nmsg.retain = /^home\\/system\\//.test(msg.topic);   // mode et seuils : retenus pour la reconnexion\nnode.status({fill:'blue',shape:'dot',text: msg.topic});\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 430,
+  "y": 440,
+  "wires": [
+   [
+    "gc_out"
+   ]
+  ]
+ },
+ {
+  "id": "gc_out",
+  "type": "mqtt out",
+  "z": "tab_gw",
+  "name": "vers home/...",
+  "topic": "",
+  "qos": "",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker_local",
+  "x": 700,
+  "y": 440,
+  "wires": []
+ },
+ {
+  "id": "tab_pl",
+  "type": "tab",
+  "label": "Plateforme : base, règles, tableau de bord",
+  "disabled": false,
+  "info": "Ingestion MySQL, règles S1 à S6, commandes, pages du tableau de bord."
+ },
+ {
+  "id": "p_c1",
+  "type": "comment",
+  "z": "tab_pl",
+  "name": "1. Ingestion : cloud/home/... -> MySQL (+ cartes RFID)",
+  "info": "",
+  "x": 300,
+  "y": 40,
+  "wires": []
+ },
+ {
+  "id": "pi_telemetry",
+  "type": "mqtt in",
+  "z": "tab_pl",
+  "name": "",
+  "topic": "cloud/home/+/+/telemetry",
+  "qos": "0",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 170,
+  "y": 90,
+  "wires": [
+   [
+    "ing_fn"
+   ]
+  ]
+ },
+ {
+  "id": "pi_state",
+  "type": "mqtt in",
+  "z": "tab_pl",
+  "name": "",
+  "topic": "cloud/home/+/+/state",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 170,
+  "y": 135,
+  "wires": [
+   [
+    "ing_fn"
+   ]
+  ]
+ },
+ {
+  "id": "pi_event",
+  "type": "mqtt in",
+  "z": "tab_pl",
+  "name": "",
+  "topic": "cloud/home/+/+/event",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 170,
+  "y": 180,
+  "wires": [
+   [
+    "ing_fn"
+   ]
+  ]
+ },
+ {
+  "id": "pi_status",
+  "type": "mqtt in",
+  "z": "tab_pl",
+  "name": "",
+  "topic": "cloud/home/+/+/status",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 170,
+  "y": 225,
+  "wires": [
+   [
+    "ing_fn"
+   ]
+  ]
+ },
+ {
+  "id": "ing_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Choisir la requête SQL",
+  "func": "const parts = msg.topic.split('/');            // cloud, home, piece, appareil, canal\nconst room = parts[2], channel = parts[4];\nconst sqlTime = function (iso) {\n  const d = new Date(iso);\n  if (!iso || isNaN(d.getTime()) || d.getUTCFullYear() < 2020) return null;\n  return d.toISOString().replace('T', ' ').replace('Z', '');\n};\nlet obj;\ntry {\n  obj = JSON.parse(msg.payload);\n  if (!obj || typeof obj !== 'object' || !obj.values) throw new Error('incomplet');\n} catch (e) {\n  node.status({fill:'red',shape:'ring',text:'JSON invalide'});\n  return [[{ topic: \"INSERT INTO events (room, type, severity, message, details) VALUES (?,?,?,?,?)\",\n             payload: [room || 'system', 'invalid_json', 'warning', 'Message JSON invalide rejeté',\n                       JSON.stringify({ topic: msg.topic, raw: String(msg.payload).slice(0, 200) })] }], null];\n}\nconst id = obj.id || (room + '-' + parts[3]);\nconst vals = JSON.stringify(obj.values);\nconst now = sqlTime(new Date().toISOString());\nconst recv = sqlTime(obj.received_at) || now;\nconst ts = sqlTime(obj.ts) || recv;          // ts absent ou 1970 : on prend received_at\nconst out = [];\n\nif (channel === 'event' && parts[3] === 'rfid') {\n  const h = obj.values.uid_hmac;\n  if (!h) { node.warn('Événement RFID sans uid_hmac ignoré'); return null; }\n  node.status({fill:'blue',shape:'dot',text:'carte reçue'});\n  return [null, { rfid: { hmac: String(h) }, payload: '' }];\n}\n\nif (channel === 'telemetry') {\n  out.push({ topic: \"INSERT INTO measurements (room, device_id, vals, ts, received_at) VALUES (?,?,?,?,?)\",\n             payload: [room, id, vals, ts, recv] });\n\n} else if (channel === 'state') {\n  out.push({ topic: \"INSERT INTO device_states (device_id, room, reported, reported_at, online) VALUES (?,?,?,?,1) \" +\n                    \"ON DUPLICATE KEY UPDATE reported=VALUES(reported), reported_at=VALUES(reported_at), online=1\",\n             payload: [id, room, vals, recv] });\n  if (obj.cmd_id && String(obj.cmd_id).indexOf('local-') !== 0) {\n    out.push({ topic: \"UPDATE commands SET status='confirmed', confirmed_at=? WHERE cmd_id=? AND status='pending'\",\n               payload: [recv, obj.cmd_id] });\n  }\n\n} else if (channel === 'event') {\n  const type = obj.values.type || 'event';\n  const known = {\n    gas_critical:    ['critical', 'Gaz critique : vanne fermée par l’ESP32'],\n    lockout_started: ['warning',  'Verrouillage de la porte démarré'],\n    lockout_ended:   ['info',     'Verrouillage de la porte terminé'],\n    window_opened:   ['info',     'Fenêtre ouverte'],\n    window_closed:   ['info',     'Fenêtre fermée'],\n    ac_paused:       ['info',     'Climatisation en pause'],\n    ac_resumed:      ['info',     'Climatisation reprise'],\n    ac_stopped:      ['info',     'Climatisation arrêtée']\n  };\n  const k = known[type] || ['info', type];\n  if (type === 'lockout_started') out.push({ topic: \"INSERT INTO system_state (k, v) VALUES ('lockout_until', ?) ON DUPLICATE KEY UPDATE v=VALUES(v)\", payload: [String(Date.now() + (Number(obj.values.duration_s) || 30) * 1000)] });\n  if (type === 'lockout_ended') out.push({ topic: \"INSERT INTO system_state (k, v) VALUES ('lockout_until', '0') ON DUPLICATE KEY UPDATE v=VALUES(v)\", payload: [] });\n  out.push({ topic: \"INSERT INTO events (room, device_id, type, severity, message, details, created_at) VALUES (?,?,?,?,?,?,?)\",\n             payload: [room, id, type, k[0], k[1], vals, recv] });\n\n} else if (channel === 'status') {\n  const online = obj.values.online === true;\n  out.push({ topic: \"UPDATE device_states SET online=?\", payload: [online ? 1 : 0] });\n  out.push({ topic: \"INSERT INTO events (room, device_id, type, severity, message, details, created_at) VALUES (?,?,?,?,?,?,?)\",\n             payload: ['system', id, online ? 'device_online' : 'device_offline', online ? 'info' : 'warning',\n                       online ? 'ESP32 en ligne' : 'ESP32 hors ligne', vals, recv] });\n}\nif (out.length === 0) return null;\nnode.status({fill:'green',shape:'dot',text: channel + ' ' + room + '/' + parts[3]});\nreturn [out, null];\n",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 130,
+  "wires": [
+   [
+    "w_db"
+   ],
+   [
+    "card_fn"
+   ]
+  ]
+ },
+ {
+  "id": "card_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Carte RFID : valide ? refusée ? verrouillage ?",
+  "func": "const now = Date.now();\nconst S = global.get('settings') || {};\nconst SY = global.get('sys') || {};\nconst DENIED = \"SELECT COUNT(*) AS n FROM events WHERE type='card_denied' AND created_at > GREATEST(NOW(3) - INTERVAL ? SECOND, COALESCE((SELECT MAX(created_at) FROM events WHERE type='lockout'), TIMESTAMP('2000-01-01')))\";\nconst J = function (v) { if (typeof v === 'string') { try { return JSON.parse(v); } catch (e) { return {}; } } return v || {}; };\nlet stage = msg.stage;\nif (stage === undefined) {\n  msg.card = { hmac: msg.rfid.hmac };\n  msg.stage = 0;\n  msg.topic = \"SELECT (SELECT label FROM cards WHERE uid_hmac=? AND active=1 LIMIT 1) AS label, (SELECT reported FROM device_states WHERE device_id='entrance-door-01') AS door\";\n  msg.payload = [msg.card.hmac];\n  return [msg, null, null, null];\n}\nif (stage === 0) {\n  const r = (Array.isArray(msg.payload) && msg.payload[0]) ? msg.payload[0] : {};\n  msg.card.label = r.label || null;\n  msg.card.door = J(r.door);\n  msg.stage = 1;\n  msg.topic = DENIED;\n  msg.payload = [Number(S.card_fail_window) || 600];\n  return [msg, null, null, null];\n}\nconst denied = (Array.isArray(msg.payload) && msg.payload[0]) ? Number(msg.payload[0].n) : 0;\nconst sql = [], cmds = [], mq = [];\nconst setSys = function (k, v) { SY[k] = String(v); sql.push({ topic: \"INSERT INTO system_state (k, v) VALUES (?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)\", payload: [k, String(v)] }); };\nconst ev = function (type, sev, message) { sql.push({ topic: \"INSERT INTO events (room, type, severity, message) VALUES (?,?,?,?)\", payload: ['entrance', type, sev, message] }); };\nconst cmd = function (dev, values) { cmds.push({ payload: { room: 'entrance', dev: dev, values: values, source: 'auto' } }); };\nconst modeMsgs = function (m) {\n  const ts = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');\n  mq.push({ topic: 'cloud/home/system/mode/cmd', payload: JSON.stringify({ id: 'system-platform-01', ts: ts, values: { mode: m } }), qos: 1, retain: true });\n  mq.push({ topic: 'cloud/home/system/mode', payload: JSON.stringify({ id: 'system-platform-01', ts: ts, mode: m, values: { mode: m } }), qos: 1, retain: true });\n};\nconst locked = Number(SY.lockout_until || 0) > now || msg.card.door.lockout === true;\nconst maxFail = Number(S.card_max_fail) || 5;\n\nif (locked) {\n  cmd('buzzer', { mode: 'long' });\n  ev('card_lockout', 'warning', 'Carte présentée pendant le verrouillage');\n} else if (msg.card.label) {\n  ev('card_valid', 'info', 'Carte valide : ' + msg.card.label);\n  setSys('last_card', msg.card.label + '|valid|' + now);\n  cmd('door', { open: true });\n  cmd('buzzer', { mode: 'beep' });\n  if (SY.mode === 'absence') {\n    setSys('mode', 'presence'); setSys('armed_at', '0'); setSys('alarm', '');\n    modeMsgs('presence');\n    ev('card_disarm', 'info', 'Système désarmé par carte valide : ' + msg.card.label);\n  }\n} else {\n  ev('card_denied', 'warning', 'Carte refusée');\n  setSys('last_card', 'Carte inconnue|denied|' + now);\n  cmd('buzzer', { mode: 'error' });\n  if (denied + 1 >= maxFail) {\n    ev('lockout', 'critical', 'Verrouillage : ' + maxFail + ' cartes invalides en ' + Math.round((Number(S.card_fail_window) || 600) / 60) + ' min');\n    cmd('door', { lockout: true });\n  }\n}\nglobal.set('sys', SY);\nnode.status({ fill: locked ? 'yellow' : (msg.card.label ? 'green' : 'red'), shape: 'dot', text: locked ? 'verrouillé' : (msg.card.label ? 'valide' : 'refusée') });\nreturn [null, sql, cmds, mq.length ? mq : null];\n",
+  "outputs": 4,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 760,
+  "y": 130,
+  "wires": [
+   [
+    "card_db"
+   ],
+   [
+    "w_db"
+   ],
+   [
+    "pipe_fn"
+   ],
+   [
+    "mq_gen"
+   ]
+  ]
+ },
+ {
+  "id": "card_db",
+  "type": "mysql",
+  "z": "tab_pl",
+  "mydb": "db_mysql",
+  "name": "Lire (cartes)",
+  "x": 1060,
+  "y": 90,
+  "wires": [
+   [
+    "card_fn"
+   ]
+  ]
+ },
+ {
+  "id": "p_c2",
+  "type": "comment",
+  "z": "tab_pl",
+  "name": "2. Moteur de règles S1, S2, S5, S6 (toutes les secondes)",
+  "info": "",
+  "x": 300,
+  "y": 300,
+  "wires": []
+ },
+ {
+  "id": "eng_inj",
+  "type": "inject",
+  "z": "tab_pl",
+  "name": "chaque seconde",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "1",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "4",
+  "topic": "",
+  "payload": "",
+  "payloadType": "str",
+  "x": 160,
+  "y": 350,
+  "wires": [
+   [
+    "eng_fn"
+   ]
+  ]
+ },
+ {
+  "id": "eng_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Règles S1 S2 S5 S6",
+  "func": "const Q = [\n  ['states',   \"SELECT device_id, reported FROM device_states\", ''],\n  ['meas',     \"SELECT m.device_id, m.vals, TIMESTAMPDIFF(SECOND, m.received_at, NOW(3)) AS age_s FROM measurements m JOIN (SELECT device_id, MAX(id) AS mid FROM measurements GROUP BY device_id) x ON m.id = x.mid\", ''],\n  ['settings', \"SELECT name, value FROM settings\", ''],\n  ['sys',      \"SELECT k, v FROM system_state\", ''],\n  ['pending',  \"SELECT device_id FROM commands WHERE status='pending'\", '']\n];\nlet stage = msg.stage;\nif (stage === undefined) { msg.acc = {}; stage = -1; }\nelse { msg.acc[Q[stage][0]] = Array.isArray(msg.payload) ? msg.payload : []; }\nstage += 1;\nif (stage < Q.length) { msg.stage = stage; msg.topic = Q[stage][1]; msg.payload = Q[stage][2]; return [msg, null, null]; }\n\nconst J = function (v) { if (typeof v === 'string') { try { return JSON.parse(v); } catch (e) { return {}; } } return v || {}; };\nconst a = msg.acc, st = {}, me = {}, se = {}, sy = {}, pend = {};\na.states.forEach(function (r) { st[r.device_id] = J(r.reported); });\na.meas.forEach(function (r) { me[r.device_id] = { vals: J(r.vals), age: Number(r.age_s) }; });\na.settings.forEach(function (r) { se[r.name] = Number(r.value); });\na.sys.forEach(function (r) { sy[r.k] = r.v; });\na.pending.forEach(function (r) { pend[r.device_id] = true; });\nif (Object.keys(se).length === 0) return null;\nglobal.set('settings', se);\n\nconst now = Date.now();\nconst sql = [], cmds = [];\nconst setSys = function (k, v) {\n  v = String(v);\n  if (sy[k] === v) return;\n  sy[k] = v;\n  sql.push({ topic: \"INSERT INTO system_state (k, v) VALUES (?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)\", payload: [k, v] });\n};\nconst ev = function (room, type, sev, message) {\n  sql.push({ topic: \"INSERT INTO events (room, type, severity, message) VALUES (?,?,?,?)\", payload: [room, type, sev, message] });\n};\nconst cmd = function (room, dev, values) {\n  const id = room + '-' + dev + '-01';\n  if (pend[id]) return false;\n  pend[id] = true;\n  cmds.push({ payload: { room: room, dev: dev, values: values, source: 'auto' } });\n  return true;\n};\nconst fresh = function (id, max) { return !!me[id] && me[id].age <= max; };\n\nconst mode = sy.mode === 'absence' ? 'absence' : 'presence';\nconst armed = mode === 'absence' && now >= Number(sy.armed_at || 0);\nconst bathPresent = fresh('bathroom-presence-01', 10) && me['bathroom-presence-01'].vals.present === true;\nconst winOpen = (st['bedroom-window-01'] || {}).open === true;\n\n// ---- S1 : salle de bain (mode présence) ----\nif (mode === 'presence' && st['bathroom-lamp-01'] !== undefined) {\n  const lampOn = st['bathroom-lamp-01'].on === true;\n  const dark = me['bathroom-light-01'] ? me['bathroom-light-01'].vals.dark === true : false;\n  if (bathPresent) global.set('bathLastPresent', now); else if (sy.lamp_hold === '1') setSys('lamp_hold', '0');\n  const last = global.get('bathLastPresent') || 0;\n  if (bathPresent && dark && !lampOn && sy.lamp_hold !== '1') {\n    if (cmd('bathroom', 'lamp', { on: true })) setSys('lamp_auto', '1');\n  } else if (lampOn && sy.lamp_auto === '1' && !bathPresent && (now - last) > (se.lamp_off_delay || 30) * 1000) {\n    if (cmd('bathroom', 'lamp', { on: false })) setSys('lamp_auto', '0');\n  }\n}\n\n// ---- S2 : chambre (mode présence) ----\nconst clim = me['bedroom-climate-01'];\nconst temp = (clim && clim.age <= 60 && typeof clim.vals.temperature_c === 'number' && isFinite(clim.vals.temperature_c)) ? clim.vals.temperature_c : null;\nconst fanSt = st['bedroom-fan-01'];\nconst fanOn = !!fanSt && fanSt.on === true;\nlet fm = sy.fan_mode || 'auto';\nif (mode === 'absence') {\n  if (fanOn && cmd('bedroom', 'fan', { on: false })) ev('bedroom', 'ac_stopped', 'info', 'Climatisation arrêtée (mode absence)');\n  if (fm !== 'auto') setSys('fan_mode', 'auto');\n} else if (fanSt) {\n  if (winOpen) {\n    if (fanOn) {\n      cmd('bedroom', 'fan', { on: false });\n      if (fm !== 'paused') { ev('bedroom', 'ac_paused', 'info', 'Climatisation en pause : fenêtre ouverte'); setSys('fan_mode', 'paused'); }\n    } else if (fm === 'manual_on') setSys('fan_mode', 'auto');\n  } else if (fm === 'paused') {\n    if (temp !== null && temp >= se.temp_high) {\n      if (cmd('bedroom', 'fan', { on: true })) { ev('bedroom', 'ac_resumed', 'info', 'Climatisation reprise : fenêtre fermée, température haute'); setSys('fan_mode', 'auto'); }\n    } else if (temp !== null && temp <= se.temp_low) setSys('fan_mode', 'auto');\n  } else if (fm === 'manual_off') {\n    if (temp !== null && temp < se.temp_low) setSys('fan_mode', 'auto');\n  } else if (fm === 'auto' && temp !== null) {\n    if (temp > se.temp_high && !fanOn) cmd('bedroom', 'fan', { on: true });\n    else if (temp < se.temp_low && fanOn) cmd('bedroom', 'fan', { on: false });\n  }\n}\n\n// ---- S5 : cuisine (la vanne est fermée par l'ESP32 ; ici : buzzer de l'entrée + alerte) ----\nconst gm = me['kitchen-gas-01'];\nconst gv = (gm && gm.age <= 30) ? (typeof gm.vals.smoothed === 'number' ? gm.vals.smoothed : (typeof gm.vals.raw === 'number' ? gm.vals.raw : null)) : null;\nif (gv !== null) {\n  if (gv >= se.gas_critical) {\n    if (sy.gas_alarm !== '1' && cmd('entrance', 'buzzer', { mode: 'alarm' })) {\n      setSys('gas_alarm', '1');\n      ev('kitchen', 'gas_alarm', 'info', 'Alerte gaz : buzzer de l’entrée activé');\n    }\n  } else if (gv < se.gas_attention && sy.gas_alarm === '1') {\n    setSys('gas_alarm', '0');\n    if (sy.alarm !== 'intrusion') cmd('entrance', 'buzzer', { mode: 'off' });\n    cmd('kitchen', 'kbuzzer', { mode: 'off' });\n    ev('kitchen', 'gas_normal', 'info', 'Air redevenu normal : alarmes gaz arrêtées (la vanne reste fermée)');\n  }\n}\n\n// ---- S6 : mode absence armé (l'ESP32 fait sonner son alarme ; ici : alerte enregistrée) ----\nif (armed && sy.alarm !== 'intrusion' && (winOpen || bathPresent)) {\n  setSys('alarm', 'intrusion');\n  ev(winOpen ? 'bedroom' : 'bathroom', 'intrusion', 'critical',\n     winOpen ? 'Intrusion : fenêtre ouverte (système armé)' : 'Intrusion : présence dans la salle de bain (système armé)');\n}\n\nglobal.set('sys', sy);\nreturn [null, sql.length ? sql : null, cmds.length ? cmds : null];\n",
+  "outputs": 3,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 350,
+  "wires": [
+   [
+    "eng_db"
+   ],
+   [
+    "w_db"
+   ],
+   [
+    "pipe_fn"
+   ]
+  ]
+ },
+ {
+  "id": "eng_db",
+  "type": "mysql",
+  "z": "tab_pl",
+  "mydb": "db_mysql",
+  "name": "Lire (règles)",
+  "x": 640,
+  "y": 310,
+  "wires": [
+   [
+    "eng_fn"
+   ]
+  ]
+ },
+ {
+  "id": "p_c3",
+  "type": "comment",
+  "z": "tab_pl",
+  "name": "3. Commandes : liste blanche, suivi par cmd_id, publication MQTT, échec après le délai",
+  "info": "",
+  "x": 380,
+  "y": 440,
+  "wires": []
+ },
+ {
+  "id": "pipe_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Créer la commande",
+  "func": "const p = msg.payload || {};\nconst bool = function (v, k) { return typeof v[k] === 'boolean' && Object.keys(v).length === 1; };\nconst spec = {\n  'bathroom/lamp':    function (v) { return bool(v, 'on'); },\n  'bedroom/fan':      function (v) { return bool(v, 'on'); },\n  'entrance/door':    function (v) { return bool(v, 'open') || ((v.reset_lockout === true || v.lockout === true) && Object.keys(v).length === 1); },\n  'entrance/buzzer':  function (v) { return ['off','beep','error','long','alarm'].indexOf(v.mode) >= 0; },\n  'kitchen/kbuzzer':  function (v) { return v.mode === 'off'; },\n  'kitchen/valve':    function (v) { return v.open === true && Object.keys(v).length === 1; }\n};\nconst key = p.room + '/' + p.dev;\nconst v = p.values || {};\nif (!spec[key] || !spec[key](v)) { node.warn('Commande refusée (non autorisée) : ' + JSON.stringify(p)); return null; }\nconst sensitive = (key === 'kitchen/valve') || (key === 'entrance/door' && v.reset_lockout === true);\nif (sensitive && msg.authorized !== true) { node.warn('Commande sensible sans authentification : ' + key); return null; }\nconst deviceId = p.room + '-' + p.dev + '-01';\nconst cmdId = 'c-' + Date.now() + '-' + Math.floor(Math.random() * 1000);\nconst body = { id: deviceId, cmd_id: cmdId, ts: new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z'), values: v };\nconst m1 = { topic: \"INSERT INTO commands (cmd_id, room, device_id, payload, status) VALUES (?,?,?,?, 'pending')\",\n             payload: [cmdId, p.room, deviceId, JSON.stringify(v)],\n             mqttTopic: 'cloud/home/' + p.room + '/' + p.dev + '/cmd', mqttPayload: JSON.stringify(body) };\nconst m2 = { topic: \"INSERT INTO device_states (device_id, room, desired, desired_at) VALUES (?,?,?,NOW(3)) ON DUPLICATE KEY UPDATE desired=VALUES(desired), desired_at=VALUES(desired_at)\",\n             payload: [deviceId, p.room, JSON.stringify(v)] };\nnode.status({fill:'blue',shape:'dot',text: key + ' ' + (p.source || '')});\nreturn [m1, m2];\n",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 490,
+  "wires": [
+   [
+    "pipe_db1"
+   ],
+   [
+    "w_db"
+   ]
+  ]
+ },
+ {
+  "id": "pipe_db1",
+  "type": "mysql",
+  "z": "tab_pl",
+  "mydb": "db_mysql",
+  "name": "Enregistrer la commande",
+  "x": 680,
+  "y": 470,
+  "wires": [
+   [
+    "pipe_pub"
+   ]
+  ]
+ },
+ {
+  "id": "pipe_pub",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Publier cloud/home/…/cmd",
+  "func": "msg.topic = msg.mqttTopic;\nmsg.payload = msg.mqttPayload;\nmsg.qos = 1;\nmsg.retain = false;\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 930,
+  "y": 470,
+  "wires": [
+   [
+    "mq_gen"
+   ]
+  ]
+ },
+ {
+  "id": "mq_gen",
+  "type": "mqtt out",
+  "z": "tab_pl",
+  "name": "publier MQTT",
+  "topic": "",
+  "qos": "",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker_local",
+  "x": 1180,
+  "y": 520,
+  "wires": []
+ },
+ {
+  "id": "w_db",
+  "type": "mysql",
+  "z": "tab_pl",
+  "mydb": "db_mysql",
+  "name": "Écrire (général)",
+  "x": 680,
+  "y": 540,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "to_inj",
+  "type": "inject",
+  "z": "tab_pl",
+  "name": "chaque seconde",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "1",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "5",
+  "topic": "",
+  "payload": "",
+  "payloadType": "str",
+  "x": 160,
+  "y": 600,
+  "wires": [
+   [
+    "to_fn"
+   ]
+  ]
+ },
+ {
+  "id": "to_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Échec après le délai",
+  "func": "const s = global.get('settings') || {};\nmsg.topic = \"UPDATE commands SET status='failed' WHERE status='pending' AND created_at < (NOW(3) - INTERVAL ? SECOND)\";\nmsg.payload = [Number(s.confirm_timeout) || 5];\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 600,
+  "wires": [
+   [
+    "w_db"
+   ]
+  ]
+ },
+ {
+  "id": "seed_inj",
+  "type": "inject",
+  "z": "tab_pl",
+  "name": "au démarrage",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "8",
+  "topic": "",
+  "payload": "",
+  "payloadType": "str",
+  "x": 160,
+  "y": 650,
+  "wires": [
+   [
+    "seed_fn"
+   ]
+  ]
+ },
+ {
+  "id": "seed_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Créer les cartes autorisées (HMAC)",
+  "func": "const crypto = global.get('crypto');\nconst key = env.get('HMAC_KEY');\nif (!key || !crypto) { node.warn('HMAC_KEY absente : cartes non créées'); return null; }\nconst cards = [['11223344', 'Carte 1'], ['55667788', 'Carte 2'], ['AABBCCDD', 'Carte 3']];\nreturn [cards.map(function (c) {\n  return { topic: \"INSERT IGNORE INTO cards (uid_hmac, label, active) VALUES (?,?,1)\",\n           payload: [crypto.createHmac('sha256', key).update(c[0]).digest('hex'), c[1]] };\n})];\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 650,
+  "wires": [
+   [
+    "w_db"
+   ]
+  ]
+ },
+ {
+  "id": "p_c4",
+  "type": "comment",
+  "z": "tab_pl",
+  "name": "4. Tableau de bord : lecture de la base toutes les 2 s, actions des boutons",
+  "info": "",
+  "x": 380,
+  "y": 720,
+  "wires": []
+ },
+ {
+  "id": "dl_inj",
+  "type": "inject",
+  "z": "tab_pl",
+  "name": "toutes les 2 s",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "2",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "3",
+  "topic": "",
+  "payload": "",
+  "payloadType": "str",
+  "x": 160,
+  "y": 770,
+  "wires": [
+   [
+    "dl_fn"
+   ]
+  ]
+ },
+ {
+  "id": "dl_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Lire la base puis assembler",
+  "func": "const win = Number((global.get('settings') || {}).card_fail_window) || 600;\nconst DENIED = \"SELECT COUNT(*) AS n FROM events WHERE type='card_denied' AND created_at > GREATEST(NOW(3) - INTERVAL ? SECOND, COALESCE((SELECT MAX(created_at) FROM events WHERE type='lockout'), TIMESTAMP('2000-01-01')))\";\nconst Q = [\n  ['states',   \"SELECT device_id, room, reported, desired, online, reported_at FROM device_states\", ''],\n  ['meas',     \"SELECT m.device_id, m.vals, m.received_at FROM measurements m JOIN (SELECT device_id, MAX(id) AS mid FROM measurements GROUP BY device_id) x ON m.id = x.mid\", ''],\n  ['cmds',     \"SELECT cmd_id, device_id, payload, status, created_at FROM commands ORDER BY created_at DESC LIMIT 20\", ''],\n  ['events',   \"SELECT id, room, type, severity, message, created_at FROM events ORDER BY id DESC LIMIT 10\", ''],\n  ['settings', \"SELECT name, value FROM settings\", ''],\n  ['sys',      \"SELECT k, v FROM system_state\", ''],\n  ['denied',   DENIED, [win]],\n  ['alerts',   \"SELECT COUNT(*) AS n FROM events WHERE severity IN ('warning','critical') AND created_at > (NOW(3) - INTERVAL 10 MINUTE)\", '']\n];\nlet stage = msg.stage;\nif (stage === undefined) { msg.acc = {}; stage = -1; }\nelse { msg.acc[Q[stage][0]] = Array.isArray(msg.payload) ? msg.payload : []; }\nstage += 1;\nif (stage < Q.length) {\n  msg.stage = stage; msg.topic = Q[stage][1]; msg.payload = Q[stage][2];\n  return [msg, null];\n}\nconst J = function (v) { if (typeof v === 'string') { try { return JSON.parse(v); } catch (e) { return {}; } } return v || {}; };\nconst iso = function (d) { return d ? new Date(d).toISOString() : null; };\nconst a = msg.acc, states = {}, meas = {}, settings = {}, sys = {};\na.states.forEach(function (r) { states[r.device_id] = { room: r.room, reported: J(r.reported), desired: J(r.desired), online: !!r.online, at: iso(r.reported_at) }; });\nlet lastSeen = 0;\na.meas.forEach(function (r) { meas[r.device_id] = { vals: J(r.vals), at: iso(r.received_at) }; const t = r.received_at ? new Date(r.received_at).getTime() : 0; if (t > lastSeen) lastSeen = t; });\nconst alive = lastSeen > 0 && (Date.now() - lastSeen) < 20000;   // données reçues il y a moins de 20 s\na.settings.forEach(function (r) { settings[r.name] = r.value; });\na.sys.forEach(function (r) { sys[r.k] = r.v; });\nconst cmds = a.cmds.map(function (r) { return { cmd_id: r.cmd_id, device_id: r.device_id, payload: J(r.payload), status: r.status, at: iso(r.created_at) }; });\nconst events = a.events.map(function (r) { return { id: r.id, room: r.room, type: r.type, severity: r.severity, message: r.message, at: iso(r.created_at) }; });\nreturn [null, { payload: { alive: alive, now: new Date().toISOString(), states: states, meas: meas, cmds: cmds, events: events, settings: settings, sys: sys,\n  denied: (a.denied[0] ? Number(a.denied[0].n) : 0), alerts: (a.alerts[0] ? Number(a.alerts[0].n) : 0) } }];\n",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 770,
+  "wires": [
+   [
+    "dl_db"
+   ],
+   [
+    "ui_home"
+   ]
+  ]
+ },
+ {
+  "id": "dl_db",
+  "type": "mysql",
+  "z": "tab_pl",
+  "mydb": "db_mysql",
+  "name": "Lire (tableau de bord)",
+  "x": 660,
+  "y": 730,
+  "wires": [
+   [
+    "dl_fn"
+   ]
+  ]
+ },
+ {
+  "id": "ui_home",
+  "type": "ui-template",
+  "z": "tab_pl",
+  "group": "gr_pg_home",
+  "page": "",
+  "ui": "",
+  "name": "Accueil",
+  "order": 1,
+  "width": "12",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div class=\"sh\">\n    <div class=\"topbar\">\n      <div class=\"brand\">\n        <svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z\"/></svg>\n        <span>Maison intelligente</span>\n      </div>\n      <div class=\"right\">\n        <span class=\"live\"><i class=\"dot\" :class=\"online ? 'on' : 'off'\"></i>{{ online ? 'ESP32 en ligne' : 'ESP32 hors ligne' }}</span>\n        <button class=\"icon-btn\" @click=\"toggleTheme\" :title=\"dark ? 'Passer en mode clair' : 'Passer en mode sombre'\">{{ dark ? '☀' : '☾' }}</button>\n      </div>\n    </div>\n\n    <div v-if=\"fb\" class=\"toast\" :class=\"fb.ok ? 'ok' : 'ko'\">{{ fb.text }}</div>\n\n    <div class=\"banners\">\n      <div v-if=\"sys.alarm === 'intrusion'\" class=\"banner crit\">ALARME : intrusion détectée (système armé)</div>\n      <div v-if=\"sys.gas_alarm === '1'\" class=\"banner crit\">GAZ CRITIQUE : vanne fermée, alarme active</div>\n      <div v-if=\"lockoutActive\" class=\"banner warn\">Porte verrouillée{{ lockoutLeft > 0 ? ' : encore ' + lockoutLeft + ' s' : '' }}</div>\n      <div v-if=\"armLeft > 0\" class=\"banner info\">Armement du système dans {{ armLeft }} s</div>\n    </div>\n\n    <div class=\"tiles\">\n      <div class=\"tile\">\n        <div class=\"lbl\">Mode du système</div>\n        <div class=\"big\">{{ mode === 'absence' ? 'Absence' : 'Présence' }}</div>\n        <div class=\"sub\">\n          <button v-if=\"mode !== 'absence'\" class=\"btn\" @click=\"act('mode', { mode: 'absence' })\">Activer l’absence</button>\n          <button v-else class=\"btn primary\" @click=\"act('mode', { mode: 'presence' })\">Désarmer</button>\n        </div>\n      </div>\n      <div class=\"tile\">\n        <div class=\"lbl\">Appareils en ligne</div>\n        <div class=\"big\">{{ onlineCount }} / {{ totalCount }}</div>\n        <div class=\"sub\"><span :class=\"online ? 'good' : 'bad'\">{{ online ? 'ESP32 connecté' : 'ESP32 hors ligne' }}</span></div>\n      </div>\n      <div class=\"tile\" :class=\"(d.alerts || 0) > 0 ? 'alert' : ''\">\n        <div class=\"lbl\">Alertes récentes (10 min)</div>\n        <div class=\"big\">{{ d.alerts || 0 }}</div>\n        <div class=\"sub\">{{ lastAlert() }}</div>\n      </div>\n    </div>\n\n    <div class=\"grid\">\n      <div class=\"card\">\n        <div class=\"head\">\n          <div class=\"name\">\n            <svg class=\"ico lock\" :class=\"lockoutActive ? 'bad' : ''\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg>\n            Entrée\n          </div>\n          <span class=\"badge\" :class=\"roomOnline('entrance') ? 'on' : 'off'\">{{ roomOnline('entrance') ? 'en ligne' : 'hors ligne' }}</span>\n        </div>\n        <div class=\"row\"><span>Porte</span><b>{{ actText('entrance-door-01', 'open', 'ouverte', 'fermée', 'ouverture', 'fermeture') }}</b></div>\n        <div class=\"row\"><span>Verrouillage</span><b :class=\"lockoutActive ? 'bad' : ''\">{{ lockoutActive ? 'ACTIF' + (lockoutLeft > 0 ? ' (' + lockoutLeft + ' s)' : '') : 'non' }}</b></div>\n        <div class=\"row\"><span>Cartes refusées</span><b :class=\"(d.denied || 0) > 0 ? 'warn' : ''\">{{ d.denied || 0 }} / {{ s.card_max_fail }} ({{ Math.round((s.card_fail_window || 600) / 60) }} min)</b></div>\n        <div class=\"row\"><span>Dernière carte</span><b>{{ lastCard() }}</b></div>\n        <div class=\"act\">\n          <button class=\"btn\" :disabled=\"pend('entrance-door-01') || lockoutActive\" @click=\"act('cmd', { room: 'entrance', dev: 'door', values: { open: true } })\">Ouvrir la porte</button>\n          <span v-if=\"chip('entrance-door-01')\" class=\"chip\" :class=\"chip('entrance-door-01').cls\">{{ chip('entrance-door-01').text }}</span>\n        </div>\n      </div>\n\n      <div class=\"card\">\n        <div class=\"head\">\n          <div class=\"name\">\n            <svg class=\"ico lamp\" :class=\"rep('bathroom-lamp-01').on ? 'on' : ''\" viewBox=\"0 0 24 24\"><path d=\"M9 21h6M10 17.5h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.2 1.1 2.2h5c0-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z\"/></svg>\n            Salle de bain\n          </div>\n          <span class=\"badge\" :class=\"roomOnline('bathroom') ? 'on' : 'off'\">{{ roomOnline('bathroom') ? 'en ligne' : 'hors ligne' }}</span>\n        </div>\n        <div class=\"row\"><span>Présence</span><b>{{ mea('bathroom-presence-01').present === undefined ? '—' : (mea('bathroom-presence-01').present ? 'Oui' : 'Non') }}<small v-if=\"mea('bathroom-presence-01').distance_cm !== undefined\"> · {{ mea('bathroom-presence-01').distance_cm }} cm</small></b></div>\n        <div class=\"row\"><span>Luminosité</span><b>{{ mea('bathroom-light-01').dark === undefined ? '—' : (mea('bathroom-light-01').dark ? 'Sombre' : 'Clair') }}</b></div>\n        <div class=\"row\"><span>Lampe</span><b>{{ actText('bathroom-lamp-01', 'on', 'allumée', 'éteinte', 'allumage', 'extinction') }}</b></div>\n        <div class=\"act\">\n          <button class=\"btn\" :disabled=\"pend('bathroom-lamp-01')\" @click=\"act('cmd', { room: 'bathroom', dev: 'lamp', values: { on: true } })\">Allumer</button>\n          <button class=\"btn\" :disabled=\"pend('bathroom-lamp-01')\" @click=\"act('cmd', { room: 'bathroom', dev: 'lamp', values: { on: false } })\">Éteindre</button>\n          <span v-if=\"chip('bathroom-lamp-01')\" class=\"chip\" :class=\"chip('bathroom-lamp-01').cls\">{{ chip('bathroom-lamp-01').text }}</span>\n        </div>\n      </div>\n\n      <div class=\"card\">\n        <div class=\"head\">\n          <div class=\"name\">\n            <svg class=\"ico fan\" :class=\"rep('bedroom-fan-01').on ? 'spin' : ''\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><path d=\"M12 10.5C11 6 12.5 3 15 3.5c2 .5 1.8 3-.5 5-.8.7-1.7 1.6-2.5 2z\"/><path transform=\"rotate(120 12 12)\" d=\"M12 10.5C11 6 12.5 3 15 3.5c2 .5 1.8 3-.5 5-.8.7-1.7 1.6-2.5 2z\"/><path transform=\"rotate(240 12 12)\" d=\"M12 10.5C11 6 12.5 3 15 3.5c2 .5 1.8 3-.5 5-.8.7-1.7 1.6-2.5 2z\"/></svg>\n            Chambre\n          </div>\n          <span class=\"badge\" :class=\"roomOnline('bedroom') ? 'on' : 'off'\">{{ roomOnline('bedroom') ? 'en ligne' : 'hors ligne' }}</span>\n        </div>\n        <div class=\"row\"><span>Température</span><b>{{ mea('bedroom-climate-01').temperature_c === undefined ? '—' : mea('bedroom-climate-01').temperature_c + ' °C' }}</b></div>\n        <div class=\"row\"><span>Seuils</span><small class=\"muted\">haut {{ s.temp_high }} °C · bas {{ s.temp_low }} °C</small></div>\n        <div class=\"row\"><span>Humidité</span><b>{{ mea('bedroom-climate-01').humidity_pct === undefined ? '—' : mea('bedroom-climate-01').humidity_pct + ' %' }}</b></div>\n        <div class=\"row\"><span>Fenêtre</span><b>{{ rep('bedroom-window-01').open === undefined ? '—' : (rep('bedroom-window-01').open ? 'ouverte' : 'fermée') }}</b></div>\n        <div class=\"row\"><span>Ventilateur</span><b>{{ actText('bedroom-fan-01', 'on', 'en marche', 'arrêté', 'démarrage', 'arrêt') }}</b></div>\n        <div class=\"row\"><span>Régulation (S2)</span><b>{{ fanModeText() }}</b></div>\n        <div class=\"act\">\n          <button class=\"btn\" :disabled=\"pend('bedroom-fan-01')\" @click=\"act('cmd', { room: 'bedroom', dev: 'fan', values: { on: true } })\">Marche</button>\n          <button class=\"btn\" :disabled=\"pend('bedroom-fan-01')\" @click=\"act('cmd', { room: 'bedroom', dev: 'fan', values: { on: false } })\">Arrêt</button>\n          <span v-if=\"chip('bedroom-fan-01')\" class=\"chip\" :class=\"chip('bedroom-fan-01').cls\">{{ chip('bedroom-fan-01').text }}</span>\n        </div>\n      </div>\n\n      <div class=\"card\" :class=\"gasLevel() === 'CRITIQUE' ? 'danger' : ''\">\n        <div class=\"head\">\n          <div class=\"name\">\n            <svg class=\"ico flame\" :class=\"gasLevel() === 'CRITIQUE' ? 'bad' : (gasLevel() === 'avertissement' ? 'warn' : '')\" viewBox=\"0 0 24 24\"><path d=\"M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 2 2 2 0-3-1-5 1-8z\"/></svg>\n            Cuisine\n          </div>\n          <span class=\"badge\" :class=\"roomOnline('kitchen') ? 'on' : 'off'\">{{ roomOnline('kitchen') ? 'en ligne' : 'hors ligne' }}</span>\n        </div>\n        <div class=\"row\"><span>Gaz (lissé)</span><b :class=\"gasClass()\">{{ gasValue() }} · {{ gasLevel() }}</b></div>\n        <div class=\"gauge\">\n          <div class=\"fill\" :style=\"{ width: gasPct() + '%', background: gasColor() }\"></div>\n          <i class=\"tick\" :style=\"{ left: pct(s.gas_attention) + '%' }\"></i>\n          <i class=\"tick crit\" :style=\"{ left: pct(s.gas_critical) + '%' }\"></i>\n        </div>\n        <div class=\"muted\">attention ≥ {{ s.gas_attention }} · critique ≥ {{ s.gas_critical }}</div>\n        <div class=\"row\"><span>LED d’air</span><b>{{ rep('kitchen-led-01').color || '—' }}</b></div>\n        <div class=\"row\"><span>Vanne de gaz</span><b :class=\"rep('kitchen-valve-01').open === false ? 'bad' : ''\">{{ rep('kitchen-valve-01').open === undefined ? '—' : (rep('kitchen-valve-01').open ? 'ouverte' : 'FERMÉE') }}</b></div>\n      </div>\n    </div>\n\n    <div class=\"card\" style=\"margin-bottom:12px\">\n      <div class=\"head\"><div class=\"name\">Actions du propriétaire</div><span class=\"muted\">mot de passe requis</span></div>\n      <div class=\"act\" style=\"margin-top:0\">\n        <input type=\"password\" v-model=\"pw\" placeholder=\"Mot de passe propriétaire\" autocomplete=\"off\" />\n        <button class=\"btn danger\" :disabled=\"!pw || rep('kitchen-valve-01').open !== false\" @click=\"act('reset_valve', { pw: pw })\">Réinitialiser la vanne</button>\n        <button class=\"btn danger\" :disabled=\"!pw || !lockoutActive\" @click=\"act('reset_lockout', { pw: pw })\">Réinitialiser le verrou</button>\n        <button class=\"btn danger\" :disabled=\"!pw || sys.alarm !== 'intrusion'\" @click=\"act('stop_alarm', { pw: pw })\">Arrêter l’alarme</button>\n      </div>\n      <div class=\"muted\" style=\"margin-top:6px\">Chaque bouton n’est actif que lorsqu’il sert (vanne fermée, verrouillage en cours, alarme active).</div>\n    </div>\n\n    <div class=\"grid\">\n      <div class=\"card\">\n        <div class=\"head\"><div class=\"name\">Derniers événements</div><span class=\"muted\">mis à jour {{ clock(d.now) }} (heure locale)</span></div>\n        <div v-if=\"!(d.events && d.events.length)\" class=\"muted\">Aucun événement.</div>\n        <div class=\"ev\" v-for=\"e in (d.events || []).slice(0, 6)\" :key=\"e.id\">\n          <span class=\"t\">{{ clock(e.at) }}</span><span class=\"grow\">{{ roomFr(e.room) }} · {{ e.message }}</span><span :class=\"'sev-' + e.severity\">{{ e.severity }}</span>\n        </div>\n      </div>\n      <div class=\"card\">\n        <div class=\"head\"><div class=\"name\">Dernières commandes</div></div>\n        <div v-if=\"!(d.cmds && d.cmds.length)\" class=\"muted\">Aucune commande.</div>\n        <div class=\"ev\" v-for=\"c in (d.cmds || []).slice(0, 5)\" :key=\"c.cmd_id\">\n          <span class=\"t\">{{ clock(c.at) }}</span><span class=\"grow\">{{ c.device_id }} {{ JSON.stringify(c.payload) }}</span><span class=\"chip\" :class=\"'c-' + c.status\">{{ statusFr(c.status) }}</span>\n        </div>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { dark: false, st: {}, fb: null, pw: '', nowMs: Date.now(), offset: 0, timer: null }; },\n  watch: {\n    msg: { immediate: true, handler(m) {\n      if (!m) return;\n      if (m.feedback) {\n        this.fb = m.feedback;\n        if (this._ft) clearTimeout(this._ft);\n        this._ft = setTimeout(() => { this.fb = null; }, 6000);\n        if (m.feedback.ok) this.pw = '';\n      } else if (m.payload && m.payload.states) {\n        this.st = m.payload;\n        this.offset = Date.parse(m.payload.now) - Date.now();\n      }\n    } }\n  },\n  mounted() {\n    try { const s = localStorage.getItem('sh-dark'); this.dark = (s === null) ? window.matchMedia('(prefers-color-scheme: dark)').matches : (s === '1'); } catch (e) {}\n    this.applyTheme();\n    this.timer = setInterval(() => { this.nowMs = Date.now() + this.offset; }, 500);\n  },\n\n  beforeUnmount() { if (this.timer) clearInterval(this.timer); },\n  computed: {\n    d() { return this.st || {}; },\n    s() { return this.d.settings || {}; },\n    sys() { return this.d.sys || {}; },\n    mode() { return this.sys.mode === 'absence' ? 'absence' : 'presence'; },\n    online() { return !!this.d.alive; },\n    totalCount() { return Object.keys(this.d.states || {}).length; },\n    onlineCount() { return this.d.alive ? Object.keys(this.d.states || {}).length : 0; },\n    lockoutLeft() { return Math.max(0, Math.ceil((Number(this.sys.lockout_until || 0) - this.nowMs) / 1000)); },\n    lockoutActive() { return this.lockoutLeft > 0 || this.rep('entrance-door-01').lockout === true; },\n    armLeft() { return this.mode === 'absence' ? Math.max(0, Math.ceil((Number(this.sys.armed_at || 0) - this.nowMs) / 1000)) : 0; }\n  },\n  methods: {\n    applyTheme() { try { document.body.classList.toggle('sh-dark', this.dark); localStorage.setItem('sh-dark', this.dark ? '1' : '0'); } catch (e) {} },\n    toggleTheme() { this.dark = !this.dark; this.applyTheme(); },\n    clock(iso) { return iso ? new Date(iso).toLocaleTimeString('fr-FR', { timeZone: 'Africa/Casablanca' }) : '—'; },\n    clockFull(iso) { return iso ? new Date(iso).toLocaleString('fr-FR', { timeZone: 'Africa/Casablanca' }) : '—'; },\n\n    act(action, extra) { this.send({ payload: Object.assign({ action: action }, extra || {}) }); },\n    rep(id) { const x = (this.d.states || {})[id]; return x ? x.reported : {}; },\n    mea(id) { const x = (this.d.meas || {})[id]; return x ? x.vals : {}; },\n    roomOnline(room) { const x = this.d.states || {}; return !!this.d.alive && Object.keys(x).some(k => x[k].room === room); },\n    roomFr(r) { return { entrance: 'Entrée', bathroom: 'Salle de bain', bedroom: 'Chambre', kitchen: 'Cuisine', system: 'Système' }[r] || r; },\n    lastAlert() { const e = (this.d.events || []).find(x => x.severity === 'critical' || x.severity === 'warning'); return e ? e.message : 'aucune'; },\n    lastCard() {\n      const v = String(this.sys.last_card || '').split('|');\n      if (v.length < 3) return '—';\n      return v[0] + ' · ' + (v[1] === 'valid' ? 'valide' : 'refusée') + ' · ' + this.clock(new Date(Number(v[2])).toISOString());\n    },\n    lastCmd(id) { return (this.d.cmds || []).find(c => c.device_id === id); },\n    age(c) { return (Date.parse(this.d.now) - Date.parse(c.at)) / 1000; },\n    pend(id) { const c = this.lastCmd(id); return !!c && c.status === 'pending'; },\n    statusFr(x) { return { pending: 'en attente', confirmed: 'confirmée', failed: 'échec' }[x] || x; },\n    actText(id, key, onW, offW, onV, offV) {\n      const r = this.rep(id);\n      let t = r[key] === true ? onW : (r[key] === false ? offW : 'inconnu');\n      const c = this.lastCmd(id);\n      if (c && c.status === 'pending') t += ' · ' + (c.payload[key] ? onV : offV) + ' en attente';\n      return t;\n    },\n    chip(id) {\n      const c = this.lastCmd(id);\n      if (!c) return null;\n      const a = this.age(c);\n      if (c.status === 'pending') return { text: 'en attente', cls: 'c-pending' };\n      if (c.status === 'confirmed' && a < 10) return { text: 'confirmée', cls: 'c-confirmed' };\n      if (c.status === 'failed' && a < 60) return { text: 'échec', cls: 'c-failed' };\n      return null;\n    },\n    fanModeText() { return { auto: 'automatique', manual_on: 'manuelle (marche)', manual_off: 'manuelle (arrêt)', paused: 'en pause (fenêtre ouverte)' }[this.sys.fan_mode || 'auto'] || 'automatique'; },\n    gasRaw() { const m = this.mea('kitchen-gas-01'); return m.smoothed !== undefined ? m.smoothed : m.raw; },\n    gasValue() { const v = this.gasRaw(); return v === undefined ? '—' : v; },\n    pct(v) { return Math.max(0, Math.min(100, (Number(v || 0) / 4095) * 100)); },\n    gasPct() { const v = this.gasRaw(); return v === undefined ? 0 : this.pct(v); },\n    gasLevel() {\n      const v = this.gasRaw();\n      if (v === undefined) return '—';\n      if (v >= this.s.gas_critical) return 'CRITIQUE';\n      if (v >= this.s.gas_attention) return 'avertissement';\n      return 'normal';\n    },\n    gasColor() { const l = this.gasLevel(); return l === 'CRITIQUE' ? '#d62828' : (l === 'avertissement' ? '#f59e0b' : '#22c55e'); },\n    gasClass() { const l = this.gasLevel(); return l === 'CRITIQUE' ? 'bad' : (l === 'avertissement' ? 'warn' : ''); }\n  }\n}\n</script>\n\n<style>\n.sh { --card:#ffffff; --card2:rgba(100,116,139,.10); --text:#1f2933; --muted:#6b7785; --border:rgba(100,116,139,.32); --accent:#0094ce; --good:#2d6a4f; --bad:#d62828; --warn:#d97706; font-family: inherit; font-size: 14px; color: var(--text); }\nbody.sh-dark .sh { --card:#1a2029; --card2:rgba(255,255,255,.06); --text:#e6e9ee; --muted:#9aa5b1; --border:rgba(255,255,255,.14); --accent:#4cc3f1; --good:#6ee7a0; --bad:#ff6b6b; --warn:#ffb454; }\n.v-app-bar, .v-toolbar { background:#5f6b76 !important; color:#ffffff !important; }\nbody.sh-dark, body.sh-dark .v-application, body.sh-dark .v-application__wrap, body.sh-dark .v-main, body.sh-dark .nrdb-app, body.sh-dark .nrdb-ui-page { background:#0f1318 !important; color:#e6e9ee !important; }\nbody.sh-dark .nrdb-ui-group, body.sh-dark .v-card { background:transparent !important; color:#e6e9ee !important; box-shadow:none !important; }\nbody.sh-dark .v-navigation-drawer, body.sh-dark .v-toolbar, body.sh-dark .v-app-bar { background:#171c23 !important; color:#e6e9ee !important; }\nbody.sh-dark .v-list-item, body.sh-dark .v-list-item-title { color:#e6e9ee !important; }\n.sh * { box-sizing: border-box; }\n.sh .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap; }\n.sh .brand { display:flex; align-items:center; gap:8px; font-size:18px; font-weight:600; }\n.sh .right { display:flex; align-items:center; gap:10px; }\n.sh .live { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); }\n.sh .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }\n.sh .dot.on { background:#22c55e; animation:pulse 1.8s infinite; }\n.sh .dot.off { background:#ef4444; }\n.sh .icon-btn { width:34px; height:34px; border-radius:50%; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; font-size:16px; transition:transform .25s, background .25s; }\n.sh .icon-btn:hover { transform:rotate(25deg) scale(1.08); }\n.sh .ico { width:28px; height:28px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:all .35s ease; flex:none; }\n.sh .ico.lamp.on { stroke:#f5b301; fill:rgba(245,179,1,.35); filter:drop-shadow(0 0 7px rgba(245,179,1,.85)); }\n.sh .ico.fan.spin { stroke:var(--accent); animation:spin 1s linear infinite; }\n.sh .ico.lock.bad { stroke:var(--bad); animation:shake .5s infinite; }\n.sh .ico.flame.warn { stroke:var(--warn); }\n.sh .ico.flame.bad { stroke:var(--bad); fill:rgba(255,80,80,.3); animation:pulse 1s infinite; }\n.sh .banners { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }\n.sh .banner { padding:10px 14px; border-radius:10px; font-weight:600; animation:rise .35s ease both; }\n.sh .banner.crit { background:#fde8e8; color:#b42318; border:1px solid #f5b5b5; animation:rise .35s ease both, blink 1.2s infinite; }\n.sh .banner.warn { background:#fff1d6; color:#8a5300; border:1px solid #f1d199; }\n.sh .banner.info { background:#e0f2fe; color:#075985; border:1px solid #b6def6; }\nbody.sh-dark .sh .banner.crit { background:#3a1517; color:#ff9a9a; border-color:#7a2a2e; }\nbody.sh-dark .sh .banner.warn { background:#3a2a10; color:#ffc978; border-color:#6b4c1c; }\nbody.sh-dark .sh .banner.info { background:#10304a; color:#8fd3ff; border-color:#1f5379; }\n.sh .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:12px; }\n.sh .tile { background:var(--card2); border-radius:12px; padding:12px 14px; animation:rise .45s ease both; transition:background .3s; }\n.sh .tile.alert { background:#fde8e8; animation:rise .45s ease both, glow 1.6s infinite; }\nbody.sh-dark .sh .tile.alert { background:#3a1517; }\n.sh .tile .lbl { font-size:12px; color:var(--muted); }\n.sh .tile .big { font-size:22px; font-weight:700; margin:3px 0 5px; }\n.sh .tile .sub { font-size:12px; color:var(--muted); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }\n.sh .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:12px; margin-bottom:12px; }\n.sh .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; animation:rise .5s ease both; transition:border-color .3s, box-shadow .3s, transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.06); }\n.sh .card:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.10); }\n.sh .card.danger { border-color:var(--bad); box-shadow:0 0 0 2px rgba(214,40,40,.15); }\n.sh .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; }\n.sh .head .name { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; }\n.sh .badge { font-size:12px; padding:2px 9px; border-radius:20px; background:var(--card2); }\n.sh .badge.on { color:var(--good); }\n.sh .badge.off { color:var(--bad); }\n.sh .row { display:flex; justify-content:space-between; gap:10px; padding:4px 0; align-items:center; }\n.sh .row > span { color:var(--muted); }\n.sh .row b { font-weight:600; text-align:right; }\n.sh .act { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }\n.sh button.btn { padding:6px 14px; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer; font-size:13px; transition:all .2s; }\n.sh button.btn:hover:not(:disabled) { background:var(--accent); border-color:var(--accent); color:#fff; transform:translateY(-1px); }\n.sh button.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }\n.sh button.btn.danger { border-color:var(--bad); color:var(--bad); }\n.sh button.btn.danger:hover:not(:disabled) { background:var(--bad); color:#fff; }\n.sh button.btn:disabled { opacity:.38; cursor:not-allowed; }\n.sh .chip { padding:2px 9px; border-radius:6px; font-size:12px; animation:rise .3s ease both; }\n.sh .c-pending { background:#fff1d6; color:#8a5300; animation:pulse 1s infinite; }\n.sh .c-confirmed { background:#d8f3dc; color:#1b4332; }\n.sh .c-failed { background:#fde8e8; color:#b42318; }\nbody.sh-dark .sh .c-pending { background:#3a2a10; color:#ffc978; }\nbody.sh-dark .sh .c-confirmed { background:#12351f; color:#8ff0b3; }\nbody.sh-dark .sh .c-failed { background:#3a1517; color:#ff9a9a; }\n.sh .good { color:var(--good); } .sh .bad { color:var(--bad); font-weight:600; } .sh .warn { color:var(--warn); font-weight:600; } .sh .muted { color:var(--muted); font-size:12px; }\n.sh .gauge { position:relative; height:12px; border-radius:8px; background:var(--card2); margin:8px 0 4px; overflow:visible; }\n.sh .gauge .fill { height:100%; border-radius:8px; transition:width .8s ease, background .5s; }\n.sh .gauge .tick { position:absolute; top:-3px; width:2px; height:18px; background:var(--muted); opacity:.7; }\n.sh .gauge .tick.crit { background:var(--bad); }\n.sh .ev { display:flex; gap:10px; padding:6px 0; border-top:1px solid var(--border); align-items:center; animation:rise .3s ease both; }\n.sh .ev .t { min-width:70px; color:var(--muted); font-size:12px; }\n.sh .grow { flex:1; }\n.sh .sev-critical { color:var(--bad); font-weight:600; } .sh .sev-warning { color:var(--warn); } .sh .sev-info { color:var(--muted); }\n.sh input, .sh select { padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px; }\n.sh input:focus, .sh select:focus { outline:2px solid var(--accent); outline-offset:1px; }\n.sh .toast { position:sticky; top:8px; z-index:5; margin-bottom:10px; padding:10px 14px; border-radius:10px; font-weight:600; animation:rise .3s ease both; }\n.sh .toast.ok { background:#d8f3dc; color:#1b4332; } .sh .toast.ko { background:#fde8e8; color:#b42318; }\n@keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }\n@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.45; } }\n@keyframes spin { to { transform:rotate(360deg); } }\n@keyframes blink { 0%,100% { box-shadow:0 0 0 0 rgba(214,40,40,.5); } 50% { box-shadow:0 0 0 6px rgba(214,40,40,0); } }\n@keyframes glow { 0%,100% { box-shadow:0 0 0 0 rgba(214,40,40,.45); } 50% { box-shadow:0 0 14px 2px rgba(214,40,40,.35); } }\n@keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-1.5px); } 75% { transform:translateX(1.5px); } }\n\n</style>\n",
+  "storeOutMessages": true,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 680,
+  "y": 810,
+  "wires": [
+   [
+    "act_fn"
+   ]
+  ]
+ },
+ {
+  "id": "act_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Actions des boutons",
+  "func": "const p = msg.payload || {};\nconst a = p.action;\nconst S = global.get('settings') || {};\nconst SY = global.get('sys') || {};\nconst now = Date.now();\nconst sql = [], cmds = [], mq = [], fbs = [];\nconst setSys = function (k, v) { sql.push({ topic: \"INSERT INTO system_state (k, v) VALUES (?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)\", payload: [k, String(v)] }); };\nconst ev = function (room, type, sev, message) { sql.push({ topic: \"INSERT INTO events (room, type, severity, message) VALUES (?,?,?,?)\", payload: [room, type, sev, message] }); };\nconst cmd = function (room, dev, values, authorized) { cmds.push({ payload: { room: room, dev: dev, values: values, source: 'manual' }, authorized: !!authorized }); };\nconst fb = function (ok, text) { fbs.push({ feedback: { ok: ok, text: text, at: now } }); };\nconst owner = function () { const pw = env.get('OWNER_PASSWORD'); return !!pw && typeof p.pw === 'string' && p.pw === pw; };\nconst modeMsgs = function (m) {\n  const ts = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');\n  mq.push({ topic: 'cloud/home/system/mode/cmd', payload: JSON.stringify({ id: 'system-platform-01', ts: ts, values: { mode: m } }), qos: 1, retain: true });\n  mq.push({ topic: 'cloud/home/system/mode', payload: JSON.stringify({ id: 'system-platform-01', ts: ts, mode: m, values: { mode: m } }), qos: 1, retain: true });\n};\nconst disarm = function () {\n  setSys('mode', 'presence'); setSys('armed_at', '0'); setSys('alarm', '');\n  modeMsgs('presence');\n  if (SY.gas_alarm !== '1') cmd('entrance', 'buzzer', { mode: 'off' });\n};\n\nif (a === 'cmd') {\n  const k = p.room + '/' + p.dev, v = p.values || {};\n  if (k === 'bathroom/lamp' && typeof v.on === 'boolean') {\n    setSys('lamp_auto', '0'); setSys('lamp_hold', v.on ? '0' : '1');\n    cmd('bathroom', 'lamp', { on: v.on });\n  } else if (k === 'bedroom/fan' && typeof v.on === 'boolean') {\n    setSys('fan_mode', v.on ? 'manual_on' : 'manual_off');\n    cmd('bedroom', 'fan', { on: v.on });\n  } else if (k === 'entrance/door' && v.open === true) {\n    cmd('entrance', 'door', { open: true });\n  } else { node.warn('Commande refusée : ' + JSON.stringify(p)); fb(false, 'Commande refusée'); }\n\n} else if (a === 'mode') {\n  if (p.mode === 'absence') {\n    const delay = Number(S.exit_delay) || 30;\n    setSys('mode', 'absence'); setSys('armed_at', now + delay * 1000); setSys('alarm', '');\n    modeMsgs('absence');\n    ev('system', 'mode_absence', 'info', 'Mode absence activé : armement dans ' + delay + ' s');\n  } else if (p.mode === 'presence') {\n    disarm();\n    ev('system', 'mode_presence', 'info', 'Système désarmé depuis le tableau de bord');\n  }\n\n} else if (a === 'stop_alarm' || a === 'reset_valve' || a === 'reset_lockout') {\n  if (!owner()) {\n    ev('system', 'auth_failed', 'warning', 'Action du propriétaire refusée : mot de passe incorrect (' + a + ')');\n    fb(false, 'Mot de passe incorrect');\n  } else if (a === 'stop_alarm') {\n    disarm();\n    ev('system', 'alarm_stopped', 'info', 'Alarme arrêtée par le propriétaire');\n    fb(true, 'Alarme arrêtée, système désarmé');\n  } else if (a === 'reset_valve') {\n    cmd('kitchen', 'valve', { open: true }, true);\n    ev('kitchen', 'valve_reset', 'info', 'Réinitialisation de la vanne demandée par le propriétaire');\n    fb(true, 'Demande envoyée (l’ESP32 refuse si l’air n’est pas encore sûr)');\n  } else {\n    cmd('entrance', 'door', { reset_lockout: true }, true);\n    setSys('lockout_until', '0');\n    ev('entrance', 'lockout_reset', 'info', 'Verrouillage réinitialisé par le propriétaire');\n    fb(true, 'Verrouillage réinitialisé');\n  }\n} else { node.warn('Action inconnue : ' + a); return null; }\n\nreturn [sql.length ? sql : null, cmds.length ? cmds : null, fbs.length ? fbs[0] : null, mq.length ? mq : null];\n",
+  "outputs": 4,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 930,
+  "y": 810,
+  "wires": [
+   [
+    "w_db"
+   ],
+   [
+    "pipe_fn"
+   ],
+   [
+    "ui_home"
+   ],
+   [
+    "mq_gen"
+   ]
+  ]
+ },
+ {
+  "id": "p_c5",
+  "type": "comment",
+  "z": "tab_pl",
+  "name": "5. Journal (filtres pièce, type, période)",
+  "info": "",
+  "x": 300,
+  "y": 900,
+  "wires": []
+ },
+ {
+  "id": "ui_jour",
+  "type": "ui-template",
+  "z": "tab_pl",
+  "group": "gr_pg_jour",
+  "page": "",
+  "ui": "",
+  "name": "Journal",
+  "order": 1,
+  "width": "12",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div class=\"sh\">\n    <div class=\"topbar\">\n      <div class=\"brand\">\n        <svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M5 3h11l3 3v15H5z\"/><path d=\"M8 9h8M8 13h8M8 17h5\"/></svg>\n        <span>Journal</span>\n      </div>\n      <div class=\"right\"><button class=\"icon-btn\" @click=\"toggleTheme\">{{ dark ? '☀' : '☾' }}</button></div>\n    </div>\n    <div class=\"card\" style=\"margin-bottom:12px\">\n      <div class=\"act\" style=\"margin-top:0\">\n        <select v-model=\"f.room\" @change=\"load()\">\n          <option value=\"\">Toutes les pièces</option>\n          <option value=\"entrance\">Entrée</option><option value=\"bathroom\">Salle de bain</option>\n          <option value=\"bedroom\">Chambre</option><option value=\"kitchen\">Cuisine</option><option value=\"system\">Système</option>\n        </select>\n        <select v-model=\"f.type\" @change=\"load()\">\n          <option value=\"\">Tous les types</option>\n          <option value=\"alert\">Alertes</option><option value=\"command\">Commandes</option><option value=\"event\">Événements</option>\n        </select>\n        <select v-model=\"f.period\" @change=\"load()\">\n          <option value=\"1h\">Dernière heure</option><option value=\"24h\">24 heures</option>\n          <option value=\"7d\">7 jours</option><option value=\"all\">Tout</option>\n        </select>\n        <button class=\"btn\" @click=\"load()\">Actualiser</button>\n        <span class=\"muted\">{{ rows.length }} ligne(s) · heure locale</span>\n      </div>\n    </div>\n    <div class=\"card\">\n      <div v-if=\"!rows.length\" class=\"muted\">Aucune entrée pour ces filtres.</div>\n      <div class=\"ev\" v-for=\"(r, i) in rows\" :key=\"i\">\n        <span class=\"t\">{{ clockFull(r.at) }}</span>\n        <span class=\"muted\" style=\"min-width:90px\">{{ roomFr(r.room) }}</span>\n        <span class=\"grow\">{{ r.message }}</span>\n        <span class=\"muted\">{{ r.type }}</span>\n        <span :class=\"'sev-' + r.severity\">{{ r.severity }}</span>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { dark: false, rows: [], f: { room: '', type: '', period: '24h' }, timer: null }; },\n  watch: { msg: { immediate: true, handler(m) { if (m && m.journal) this.rows = m.journal; } } },\n  mounted() {\n    try { const s = localStorage.getItem('sh-dark'); this.dark = (s === null) ? window.matchMedia('(prefers-color-scheme: dark)').matches : (s === '1'); } catch (e) {}\n    this.applyTheme();\n    this.load(); this.timer = setInterval(() => this.load(), 5000);\n  },\n\n  beforeUnmount() { if (this.timer) clearInterval(this.timer); },\n  methods: {\n    applyTheme() { try { document.body.classList.toggle('sh-dark', this.dark); localStorage.setItem('sh-dark', this.dark ? '1' : '0'); } catch (e) {} },\n    toggleTheme() { this.dark = !this.dark; this.applyTheme(); },\n    clock(iso) { return iso ? new Date(iso).toLocaleTimeString('fr-FR', { timeZone: 'Africa/Casablanca' }) : '—'; },\n    clockFull(iso) { return iso ? new Date(iso).toLocaleString('fr-FR', { timeZone: 'Africa/Casablanca' }) : '—'; },\n\n    load() { this.send({ payload: { action: 'journal', filters: { room: this.f.room, type: this.f.type, period: this.f.period } } }); },\n    roomFr(r) { return { entrance: 'Entrée', bathroom: 'Salle de bain', bedroom: 'Chambre', kitchen: 'Cuisine', system: 'Système' }[r] || r; }\n  }\n}\n</script>\n\n<style>\n.sh { --card:#ffffff; --card2:rgba(100,116,139,.10); --text:#1f2933; --muted:#6b7785; --border:rgba(100,116,139,.32); --accent:#0094ce; --good:#2d6a4f; --bad:#d62828; --warn:#d97706; font-family: inherit; font-size: 14px; color: var(--text); }\nbody.sh-dark .sh { --card:#1a2029; --card2:rgba(255,255,255,.06); --text:#e6e9ee; --muted:#9aa5b1; --border:rgba(255,255,255,.14); --accent:#4cc3f1; --good:#6ee7a0; --bad:#ff6b6b; --warn:#ffb454; }\n.v-app-bar, .v-toolbar { background:#5f6b76 !important; color:#ffffff !important; }\nbody.sh-dark, body.sh-dark .v-application, body.sh-dark .v-application__wrap, body.sh-dark .v-main, body.sh-dark .nrdb-app, body.sh-dark .nrdb-ui-page { background:#0f1318 !important; color:#e6e9ee !important; }\nbody.sh-dark .nrdb-ui-group, body.sh-dark .v-card { background:transparent !important; color:#e6e9ee !important; box-shadow:none !important; }\nbody.sh-dark .v-navigation-drawer, body.sh-dark .v-toolbar, body.sh-dark .v-app-bar { background:#171c23 !important; color:#e6e9ee !important; }\nbody.sh-dark .v-list-item, body.sh-dark .v-list-item-title { color:#e6e9ee !important; }\n.sh * { box-sizing: border-box; }\n.sh .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap; }\n.sh .brand { display:flex; align-items:center; gap:8px; font-size:18px; font-weight:600; }\n.sh .right { display:flex; align-items:center; gap:10px; }\n.sh .live { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); }\n.sh .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }\n.sh .dot.on { background:#22c55e; animation:pulse 1.8s infinite; }\n.sh .dot.off { background:#ef4444; }\n.sh .icon-btn { width:34px; height:34px; border-radius:50%; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; font-size:16px; transition:transform .25s, background .25s; }\n.sh .icon-btn:hover { transform:rotate(25deg) scale(1.08); }\n.sh .ico { width:28px; height:28px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:all .35s ease; flex:none; }\n.sh .ico.lamp.on { stroke:#f5b301; fill:rgba(245,179,1,.35); filter:drop-shadow(0 0 7px rgba(245,179,1,.85)); }\n.sh .ico.fan.spin { stroke:var(--accent); animation:spin 1s linear infinite; }\n.sh .ico.lock.bad { stroke:var(--bad); animation:shake .5s infinite; }\n.sh .ico.flame.warn { stroke:var(--warn); }\n.sh .ico.flame.bad { stroke:var(--bad); fill:rgba(255,80,80,.3); animation:pulse 1s infinite; }\n.sh .banners { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }\n.sh .banner { padding:10px 14px; border-radius:10px; font-weight:600; animation:rise .35s ease both; }\n.sh .banner.crit { background:#fde8e8; color:#b42318; border:1px solid #f5b5b5; animation:rise .35s ease both, blink 1.2s infinite; }\n.sh .banner.warn { background:#fff1d6; color:#8a5300; border:1px solid #f1d199; }\n.sh .banner.info { background:#e0f2fe; color:#075985; border:1px solid #b6def6; }\nbody.sh-dark .sh .banner.crit { background:#3a1517; color:#ff9a9a; border-color:#7a2a2e; }\nbody.sh-dark .sh .banner.warn { background:#3a2a10; color:#ffc978; border-color:#6b4c1c; }\nbody.sh-dark .sh .banner.info { background:#10304a; color:#8fd3ff; border-color:#1f5379; }\n.sh .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:12px; }\n.sh .tile { background:var(--card2); border-radius:12px; padding:12px 14px; animation:rise .45s ease both; transition:background .3s; }\n.sh .tile.alert { background:#fde8e8; animation:rise .45s ease both, glow 1.6s infinite; }\nbody.sh-dark .sh .tile.alert { background:#3a1517; }\n.sh .tile .lbl { font-size:12px; color:var(--muted); }\n.sh .tile .big { font-size:22px; font-weight:700; margin:3px 0 5px; }\n.sh .tile .sub { font-size:12px; color:var(--muted); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }\n.sh .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:12px; margin-bottom:12px; }\n.sh .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; animation:rise .5s ease both; transition:border-color .3s, box-shadow .3s, transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.06); }\n.sh .card:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.10); }\n.sh .card.danger { border-color:var(--bad); box-shadow:0 0 0 2px rgba(214,40,40,.15); }\n.sh .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; }\n.sh .head .name { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; }\n.sh .badge { font-size:12px; padding:2px 9px; border-radius:20px; background:var(--card2); }\n.sh .badge.on { color:var(--good); }\n.sh .badge.off { color:var(--bad); }\n.sh .row { display:flex; justify-content:space-between; gap:10px; padding:4px 0; align-items:center; }\n.sh .row > span { color:var(--muted); }\n.sh .row b { font-weight:600; text-align:right; }\n.sh .act { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }\n.sh button.btn { padding:6px 14px; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer; font-size:13px; transition:all .2s; }\n.sh button.btn:hover:not(:disabled) { background:var(--accent); border-color:var(--accent); color:#fff; transform:translateY(-1px); }\n.sh button.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }\n.sh button.btn.danger { border-color:var(--bad); color:var(--bad); }\n.sh button.btn.danger:hover:not(:disabled) { background:var(--bad); color:#fff; }\n.sh button.btn:disabled { opacity:.38; cursor:not-allowed; }\n.sh .chip { padding:2px 9px; border-radius:6px; font-size:12px; animation:rise .3s ease both; }\n.sh .c-pending { background:#fff1d6; color:#8a5300; animation:pulse 1s infinite; }\n.sh .c-confirmed { background:#d8f3dc; color:#1b4332; }\n.sh .c-failed { background:#fde8e8; color:#b42318; }\nbody.sh-dark .sh .c-pending { background:#3a2a10; color:#ffc978; }\nbody.sh-dark .sh .c-confirmed { background:#12351f; color:#8ff0b3; }\nbody.sh-dark .sh .c-failed { background:#3a1517; color:#ff9a9a; }\n.sh .good { color:var(--good); } .sh .bad { color:var(--bad); font-weight:600; } .sh .warn { color:var(--warn); font-weight:600; } .sh .muted { color:var(--muted); font-size:12px; }\n.sh .gauge { position:relative; height:12px; border-radius:8px; background:var(--card2); margin:8px 0 4px; overflow:visible; }\n.sh .gauge .fill { height:100%; border-radius:8px; transition:width .8s ease, background .5s; }\n.sh .gauge .tick { position:absolute; top:-3px; width:2px; height:18px; background:var(--muted); opacity:.7; }\n.sh .gauge .tick.crit { background:var(--bad); }\n.sh .ev { display:flex; gap:10px; padding:6px 0; border-top:1px solid var(--border); align-items:center; animation:rise .3s ease both; }\n.sh .ev .t { min-width:70px; color:var(--muted); font-size:12px; }\n.sh .grow { flex:1; }\n.sh .sev-critical { color:var(--bad); font-weight:600; } .sh .sev-warning { color:var(--warn); } .sh .sev-info { color:var(--muted); }\n.sh input, .sh select { padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px; }\n.sh input:focus, .sh select:focus { outline:2px solid var(--accent); outline-offset:1px; }\n.sh .toast { position:sticky; top:8px; z-index:5; margin-bottom:10px; padding:10px 14px; border-radius:10px; font-weight:600; animation:rise .3s ease both; }\n.sh .toast.ok { background:#d8f3dc; color:#1b4332; } .sh .toast.ko { background:#fde8e8; color:#b42318; }\n@keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }\n@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.45; } }\n@keyframes spin { to { transform:rotate(360deg); } }\n@keyframes blink { 0%,100% { box-shadow:0 0 0 0 rgba(214,40,40,.5); } 50% { box-shadow:0 0 0 6px rgba(214,40,40,0); } }\n@keyframes glow { 0%,100% { box-shadow:0 0 0 0 rgba(214,40,40,.45); } 50% { box-shadow:0 0 14px 2px rgba(214,40,40,.35); } }\n@keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-1.5px); } 75% { transform:translateX(1.5px); } }\n\n</style>\n",
+  "storeOutMessages": true,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 200,
+  "y": 950,
+  "wires": [
+   [
+    "j_fn"
+   ]
+  ]
+ },
+ {
+  "id": "j_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Construire la requête du journal",
+  "func": "const f = (msg.payload && msg.payload.filters) || {};\nconst where = [], params = [];\nif (f.room) { where.push('room = ?'); params.push(String(f.room)); }\nif (f.type === 'alert') where.push(\"severity IN ('warning','critical')\");\nelse if (f.type === 'command') where.push(\"type = 'command'\");\nelse if (f.type === 'event') where.push(\"type <> 'command'\");\nconst hours = { '1h': 1, '24h': 24, '7d': 168 }[f.period];\nif (hours) { where.push('occurred >= (NOW(3) - INTERVAL ? HOUR)'); params.push(hours); }\nmsg.topic = \"SELECT occurred, room, type, severity, message FROM (\" +\n  \"SELECT created_at AS occurred, room, type, severity, message FROM events \" +\n  \"UNION ALL SELECT created_at AS occurred, room, 'command' AS type, IF(status='failed','warning','info') AS severity, \" +\n  \"CONCAT(device_id, ' ', CAST(payload AS CHAR), ' : ', status) AS message FROM commands\" +\n  \") j\" + (where.length ? ' WHERE ' + where.join(' AND ') : '') + \" ORDER BY occurred DESC LIMIT 200\";\nmsg.payload = params;\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 450,
+  "y": 950,
+  "wires": [
+   [
+    "j_db"
+   ]
+  ]
+ },
+ {
+  "id": "j_db",
+  "type": "mysql",
+  "z": "tab_pl",
+  "mydb": "db_mysql",
+  "name": "Lire (journal)",
+  "x": 700,
+  "y": 950,
+  "wires": [
+   [
+    "j_fmt"
+   ]
+  ]
+ },
+ {
+  "id": "j_fmt",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Formater",
+  "func": "const rows = Array.isArray(msg.payload) ? msg.payload : [];\nreturn { journal: rows.map(function (r) { return { at: r.occurred ? new Date(r.occurred).toISOString() : null, room: r.room, type: r.type, severity: r.severity, message: r.message }; }) };\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 920,
+  "y": 950,
+  "wires": [
+   [
+    "ui_jour"
+   ]
+  ]
+ },
+ {
+  "id": "p_c6",
+  "type": "comment",
+  "z": "tab_pl",
+  "name": "6. Paramètres (seuils modifiables, publiés en retenu pour l’ESP32)",
+  "info": "",
+  "x": 340,
+  "y": 1030,
+  "wires": []
+ },
+ {
+  "id": "ui_set",
+  "type": "ui-template",
+  "z": "tab_pl",
+  "group": "gr_pg_set",
+  "page": "",
+  "ui": "",
+  "name": "Paramètres",
+  "order": 1,
+  "width": "12",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div class=\"sh\">\n    <div class=\"topbar\">\n      <div class=\"brand\">\n        <svg class=\"ico\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2\"/></svg>\n        <span>Paramètres</span>\n      </div>\n      <div class=\"right\"><button class=\"icon-btn\" @click=\"toggleTheme\">{{ dark ? '☀' : '☾' }}</button></div>\n    </div>\n    <div v-if=\"fb\" class=\"toast\" :class=\"fb.ok ? 'ok' : 'ko'\">{{ fb.text }}</div>\n    <div class=\"grid\">\n      <div class=\"card\" v-for=\"g in groups\" :key=\"g.title\">\n        <div class=\"head\"><div class=\"name\">{{ g.title }}</div></div>\n        <div class=\"row\" v-for=\"k in g.keys\" :key=\"k\">\n          <span>{{ labelOf(k) }}</span>\n          <b><input type=\"number\" step=\"any\" style=\"width:110px\" v-model.number=\"form[k]\" /> <small class=\"muted\">{{ unitOf(k) }}</small></b>\n        </div>\n      </div>\n    </div>\n    <div class=\"act\">\n      <button class=\"btn primary\" :disabled=\"!ready\" @click=\"save()\">Enregistrer</button>\n      <button class=\"btn\" @click=\"reload()\">Annuler les modifications</button>\n      <span class=\"muted\">Appliqué sans redémarrage. Les seuils de température et de gaz sont aussi envoyés à l’ESP32.</span>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { dark: false, list: [], form: {}, fb: null, timer: null,\n      groups: [\n        { title: 'Température (S2)', keys: ['temp_high', 'temp_low'] },\n        { title: 'Gaz (S5)', keys: ['gas_attention', 'gas_critical'] },\n        { title: 'Lampe (S1)', keys: ['lamp_off_delay'] },\n        { title: 'Commandes et mode absence', keys: ['confirm_timeout', 'exit_delay'] },\n        { title: 'Cartes et verrouillage (S4)', keys: ['card_max_fail', 'card_fail_window'] },\n        { title: 'Gérés localement par l’ESP32 (non transmis)', keys: ['lux_high', 'lux_low', 'presence_ratio', 'door_open_time', 'lockout_time'] }\n      ] };\n  },\n  computed: { ready() { return this.list.length > 0; } },\n  watch: {\n    msg: { immediate: true, handler(m) {\n      if (!m) return;\n      if (m.settingsList) { this.list = m.settingsList; const f = {}; m.settingsList.forEach(r => { f[r.name] = r.value; }); this.form = f; }\n      if (m.feedback) {\n        this.fb = m.feedback;\n        if (this._ft) clearTimeout(this._ft);\n        this._ft = setTimeout(() => { this.fb = null; }, 6000);\n        if (m.feedback.ok) this.reload();\n      }\n    } }\n  },\n  mounted() {\n    try { const s = localStorage.getItem('sh-dark'); this.dark = (s === null) ? window.matchMedia('(prefers-color-scheme: dark)').matches : (s === '1'); } catch (e) {}\n    this.applyTheme();\n    this.reload();\n  },\n\n  methods: {\n    applyTheme() { try { document.body.classList.toggle('sh-dark', this.dark); localStorage.setItem('sh-dark', this.dark ? '1' : '0'); } catch (e) {} },\n    toggleTheme() { this.dark = !this.dark; this.applyTheme(); },\n    clock(iso) { return iso ? new Date(iso).toLocaleTimeString('fr-FR', { timeZone: 'Africa/Casablanca' }) : '—'; },\n    clockFull(iso) { return iso ? new Date(iso).toLocaleString('fr-FR', { timeZone: 'Africa/Casablanca' }) : '—'; },\n\n    reload() { this.send({ payload: { action: 'settings_get' } }); },\n    save() { this.send({ payload: { action: 'settings_save', values: this.form } }); },\n    labelOf(k) { const r = this.list.find(x => x.name === k); return r ? r.label : k; },\n    unitOf(k) { const r = this.list.find(x => x.name === k); return r && r.unit ? r.unit : ''; }\n  }\n}\n</script>\n\n<style>\n.sh { --card:#ffffff; --card2:rgba(100,116,139,.10); --text:#1f2933; --muted:#6b7785; --border:rgba(100,116,139,.32); --accent:#0094ce; --good:#2d6a4f; --bad:#d62828; --warn:#d97706; font-family: inherit; font-size: 14px; color: var(--text); }\nbody.sh-dark .sh { --card:#1a2029; --card2:rgba(255,255,255,.06); --text:#e6e9ee; --muted:#9aa5b1; --border:rgba(255,255,255,.14); --accent:#4cc3f1; --good:#6ee7a0; --bad:#ff6b6b; --warn:#ffb454; }\n.v-app-bar, .v-toolbar { background:#5f6b76 !important; color:#ffffff !important; }\nbody.sh-dark, body.sh-dark .v-application, body.sh-dark .v-application__wrap, body.sh-dark .v-main, body.sh-dark .nrdb-app, body.sh-dark .nrdb-ui-page { background:#0f1318 !important; color:#e6e9ee !important; }\nbody.sh-dark .nrdb-ui-group, body.sh-dark .v-card { background:transparent !important; color:#e6e9ee !important; box-shadow:none !important; }\nbody.sh-dark .v-navigation-drawer, body.sh-dark .v-toolbar, body.sh-dark .v-app-bar { background:#171c23 !important; color:#e6e9ee !important; }\nbody.sh-dark .v-list-item, body.sh-dark .v-list-item-title { color:#e6e9ee !important; }\n.sh * { box-sizing: border-box; }\n.sh .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap; }\n.sh .brand { display:flex; align-items:center; gap:8px; font-size:18px; font-weight:600; }\n.sh .right { display:flex; align-items:center; gap:10px; }\n.sh .live { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); }\n.sh .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }\n.sh .dot.on { background:#22c55e; animation:pulse 1.8s infinite; }\n.sh .dot.off { background:#ef4444; }\n.sh .icon-btn { width:34px; height:34px; border-radius:50%; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; font-size:16px; transition:transform .25s, background .25s; }\n.sh .icon-btn:hover { transform:rotate(25deg) scale(1.08); }\n.sh .ico { width:28px; height:28px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:all .35s ease; flex:none; }\n.sh .ico.lamp.on { stroke:#f5b301; fill:rgba(245,179,1,.35); filter:drop-shadow(0 0 7px rgba(245,179,1,.85)); }\n.sh .ico.fan.spin { stroke:var(--accent); animation:spin 1s linear infinite; }\n.sh .ico.lock.bad { stroke:var(--bad); animation:shake .5s infinite; }\n.sh .ico.flame.warn { stroke:var(--warn); }\n.sh .ico.flame.bad { stroke:var(--bad); fill:rgba(255,80,80,.3); animation:pulse 1s infinite; }\n.sh .banners { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }\n.sh .banner { padding:10px 14px; border-radius:10px; font-weight:600; animation:rise .35s ease both; }\n.sh .banner.crit { background:#fde8e8; color:#b42318; border:1px solid #f5b5b5; animation:rise .35s ease both, blink 1.2s infinite; }\n.sh .banner.warn { background:#fff1d6; color:#8a5300; border:1px solid #f1d199; }\n.sh .banner.info { background:#e0f2fe; color:#075985; border:1px solid #b6def6; }\nbody.sh-dark .sh .banner.crit { background:#3a1517; color:#ff9a9a; border-color:#7a2a2e; }\nbody.sh-dark .sh .banner.warn { background:#3a2a10; color:#ffc978; border-color:#6b4c1c; }\nbody.sh-dark .sh .banner.info { background:#10304a; color:#8fd3ff; border-color:#1f5379; }\n.sh .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:12px; }\n.sh .tile { background:var(--card2); border-radius:12px; padding:12px 14px; animation:rise .45s ease both; transition:background .3s; }\n.sh .tile.alert { background:#fde8e8; animation:rise .45s ease both, glow 1.6s infinite; }\nbody.sh-dark .sh .tile.alert { background:#3a1517; }\n.sh .tile .lbl { font-size:12px; color:var(--muted); }\n.sh .tile .big { font-size:22px; font-weight:700; margin:3px 0 5px; }\n.sh .tile .sub { font-size:12px; color:var(--muted); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }\n.sh .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:12px; margin-bottom:12px; }\n.sh .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; animation:rise .5s ease both; transition:border-color .3s, box-shadow .3s, transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.06); }\n.sh .card:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.10); }\n.sh .card.danger { border-color:var(--bad); box-shadow:0 0 0 2px rgba(214,40,40,.15); }\n.sh .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; }\n.sh .head .name { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; }\n.sh .badge { font-size:12px; padding:2px 9px; border-radius:20px; background:var(--card2); }\n.sh .badge.on { color:var(--good); }\n.sh .badge.off { color:var(--bad); }\n.sh .row { display:flex; justify-content:space-between; gap:10px; padding:4px 0; align-items:center; }\n.sh .row > span { color:var(--muted); }\n.sh .row b { font-weight:600; text-align:right; }\n.sh .act { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }\n.sh button.btn { padding:6px 14px; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer; font-size:13px; transition:all .2s; }\n.sh button.btn:hover:not(:disabled) { background:var(--accent); border-color:var(--accent); color:#fff; transform:translateY(-1px); }\n.sh button.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }\n.sh button.btn.danger { border-color:var(--bad); color:var(--bad); }\n.sh button.btn.danger:hover:not(:disabled) { background:var(--bad); color:#fff; }\n.sh button.btn:disabled { opacity:.38; cursor:not-allowed; }\n.sh .chip { padding:2px 9px; border-radius:6px; font-size:12px; animation:rise .3s ease both; }\n.sh .c-pending { background:#fff1d6; color:#8a5300; animation:pulse 1s infinite; }\n.sh .c-confirmed { background:#d8f3dc; color:#1b4332; }\n.sh .c-failed { background:#fde8e8; color:#b42318; }\nbody.sh-dark .sh .c-pending { background:#3a2a10; color:#ffc978; }\nbody.sh-dark .sh .c-confirmed { background:#12351f; color:#8ff0b3; }\nbody.sh-dark .sh .c-failed { background:#3a1517; color:#ff9a9a; }\n.sh .good { color:var(--good); } .sh .bad { color:var(--bad); font-weight:600; } .sh .warn { color:var(--warn); font-weight:600; } .sh .muted { color:var(--muted); font-size:12px; }\n.sh .gauge { position:relative; height:12px; border-radius:8px; background:var(--card2); margin:8px 0 4px; overflow:visible; }\n.sh .gauge .fill { height:100%; border-radius:8px; transition:width .8s ease, background .5s; }\n.sh .gauge .tick { position:absolute; top:-3px; width:2px; height:18px; background:var(--muted); opacity:.7; }\n.sh .gauge .tick.crit { background:var(--bad); }\n.sh .ev { display:flex; gap:10px; padding:6px 0; border-top:1px solid var(--border); align-items:center; animation:rise .3s ease both; }\n.sh .ev .t { min-width:70px; color:var(--muted); font-size:12px; }\n.sh .grow { flex:1; }\n.sh .sev-critical { color:var(--bad); font-weight:600; } .sh .sev-warning { color:var(--warn); } .sh .sev-info { color:var(--muted); }\n.sh input, .sh select { padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px; }\n.sh input:focus, .sh select:focus { outline:2px solid var(--accent); outline-offset:1px; }\n.sh .toast { position:sticky; top:8px; z-index:5; margin-bottom:10px; padding:10px 14px; border-radius:10px; font-weight:600; animation:rise .3s ease both; }\n.sh .toast.ok { background:#d8f3dc; color:#1b4332; } .sh .toast.ko { background:#fde8e8; color:#b42318; }\n@keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }\n@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.45; } }\n@keyframes spin { to { transform:rotate(360deg); } }\n@keyframes blink { 0%,100% { box-shadow:0 0 0 0 rgba(214,40,40,.5); } 50% { box-shadow:0 0 0 6px rgba(214,40,40,0); } }\n@keyframes glow { 0%,100% { box-shadow:0 0 0 0 rgba(214,40,40,.45); } 50% { box-shadow:0 0 14px 2px rgba(214,40,40,.35); } }\n@keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-1.5px); } 75% { transform:translateX(1.5px); } }\n\n</style>\n",
+  "storeOutMessages": true,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 200,
+  "y": 1080,
+  "wires": [
+   [
+    "sr_fn"
+   ]
+  ]
+ },
+ {
+  "id": "sr_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Lire / enregistrer les paramètres",
+  "func": "const p = msg.payload || {};\nif (p.action === 'settings_get') {\n  return [{ topic: \"SELECT name, value, unit, label FROM settings ORDER BY name\", payload: '' }, null, null, null];\n}\nif (p.action !== 'settings_save') return null;\nconst R = { temp_high: [15, 45], temp_low: [10, 44], gas_attention: [100, 4095], gas_critical: [100, 4095], lux_high: [0, 4095], lux_low: [0, 4095],\n  presence_ratio: [0.1, 1], confirm_timeout: [2, 30], exit_delay: [5, 300], lamp_off_delay: [5, 600], door_open_time: [2, 60],\n  card_max_fail: [1, 20], card_fail_window: [60, 3600], lockout_time: [5, 600] };\nconst fail = function (t) { return [null, null, null, { feedback: { ok: false, text: t, at: Date.now() } }]; };\nconst v = p.values || {}, clean = {};\nfor (const k of Object.keys(v)) {\n  if (!R[k]) continue;\n  const n = Number(v[k]);\n  if (v[k] === null || v[k] === '' || !isFinite(n) || n < R[k][0] || n > R[k][1]) return fail('Valeur invalide pour « ' + k + ' » (entre ' + R[k][0] + ' et ' + R[k][1] + ')');\n  clean[k] = n;\n}\nconst m = Object.assign({}, global.get('settings') || {}, clean);\nif (m.temp_low >= m.temp_high) return fail('Le seuil bas de température doit être inférieur au seuil haut');\nif (m.gas_attention >= m.gas_critical) return fail('Le seuil d’attention du gaz doit être inférieur au seuil critique');\nif (m.lux_low >= m.lux_high) return fail('Le seuil bas de luminosité doit être inférieur au seuil haut');\nglobal.set('settings', m);\nconst sql = Object.keys(clean).map(function (k) { return { topic: \"UPDATE settings SET value=? WHERE name=?\", payload: [clean[k], k] }; });\nsql.push({ topic: \"INSERT INTO events (room, type, severity, message) VALUES ('system','settings_changed','info','Paramètres modifiés depuis le tableau de bord')\", payload: [] });\nconst ts = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');\nconst esp = { gas_attention: m.gas_attention, gas_critical: m.gas_critical, temp_high: m.temp_high, temp_low: m.temp_low };\nconst mq = [\n  { topic: 'cloud/home/system/settings/cmd', payload: JSON.stringify({ id: 'system-platform-01', ts: ts, values: esp }), qos: 1, retain: true },\n  { topic: 'cloud/home/system/settings', payload: JSON.stringify({ id: 'system-platform-01', ts: ts, values: esp }), qos: 1, retain: true }\n];\nreturn [null, sql, mq, { feedback: { ok: true, text: 'Paramètres enregistrés et appliqués', at: Date.now() } }];\n",
+  "outputs": 4,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 470,
+  "y": 1080,
+  "wires": [
+   [
+    "sr_db"
+   ],
+   [
+    "w_db"
+   ],
+   [
+    "mq_gen"
+   ],
+   [
+    "ui_set"
+   ]
+  ]
+ },
+ {
+  "id": "sr_db",
+  "type": "mysql",
+  "z": "tab_pl",
+  "mydb": "db_mysql",
+  "name": "Lire (paramètres)",
+  "x": 740,
+  "y": 1040,
+  "wires": [
+   [
+    "sf_fn"
+   ]
+  ]
+ },
+ {
+  "id": "sf_fn",
+  "type": "function",
+  "z": "tab_pl",
+  "name": "Formater",
+  "func": "const rows = Array.isArray(msg.payload) ? msg.payload : [];\nreturn { settingsList: rows.map(function (r) { return { name: r.name, value: Number(r.value), unit: r.unit || '', label: r.label }; }) };\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 960,
+  "y": 1040,
+  "wires": [
+   [
+    "ui_set"
+   ]
+  ]
+ },
+ {
+  "id": "p_catch",
+  "type": "catch",
+  "z": "tab_pl",
+  "name": "",
+  "scope": null,
+  "uncaught": false,
+  "x": 160,
+  "y": 1160,
+  "wires": [
+   [
+    "p_dbg"
+   ]
+  ]
+ },
+ {
+  "id": "p_dbg",
+  "type": "debug",
+  "z": "tab_pl",
+  "name": "Erreurs",
+  "active": true,
+  "tosidebar": true,
+  "console": true,
+  "tostatus": false,
+  "complete": "error.message",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 380,
+  "y": 1160,
+  "wires": []
+ }
+]

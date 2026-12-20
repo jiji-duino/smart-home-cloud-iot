@@ -1,0 +1,416 @@
+[
+ {
+  "id": "tab_gw",
+  "type": "tab",
+  "label": "Passerelle TEMPORAIRE",
+  "disabled": false,
+  "info": "Remplace la vraie passerelle (paquet 1) pendant les tests : home/... <-> cloud/home/...\nA desactiver quand la vraie passerelle tourne."
+ },
+ {
+  "id": "tab_plat",
+  "type": "tab",
+  "label": "Plateforme : base de données",
+  "disabled": false,
+  "info": "Écrit les messages cloud/home/... dans MySQL."
+ },
+ {
+  "id": "broker_local",
+  "type": "mqtt-broker",
+  "name": "Mosquitto local",
+  "broker": "mosquitto",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": ""
+ },
+ {
+  "id": "db_mysql",
+  "type": "MySQLdatabase",
+  "name": "MySQL smarthome",
+  "host": "mysql",
+  "port": "3306",
+  "db": "smarthome",
+  "tz": "",
+  "charset": "UTF8"
+ },
+ {
+  "id": "cm1",
+  "type": "comment",
+  "z": "tab_gw",
+  "name": "Objets (home/...) -> cloud/home/... : valide le JSON, ajoute received_at",
+  "info": "",
+  "x": 330,
+  "y": 40,
+  "wires": []
+ },
+ {
+  "id": "cm2",
+  "type": "comment",
+  "z": "tab_gw",
+  "name": "Commandes (cloud/home/.../cmd) -> home/.../cmd (puis le pont vers EMQX)",
+  "info": "",
+  "x": 340,
+  "y": 340,
+  "wires": []
+ },
+ {
+  "id": "cm3",
+  "type": "comment",
+  "z": "tab_plat",
+  "name": "cloud/home/... -> MySQL (mesures, états, commandes confirmées, événements)",
+  "info": "",
+  "x": 350,
+  "y": 40,
+  "wires": []
+ },
+ {
+  "id": "gi_telemetry",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "home/+/+/telemetry",
+  "qos": "0",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 100,
+  "wires": [
+   [
+    "gw_fn"
+   ]
+  ]
+ },
+ {
+  "id": "pi_telemetry",
+  "type": "mqtt in",
+  "z": "tab_plat",
+  "name": "",
+  "topic": "cloud/home/+/+/telemetry",
+  "qos": "0",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 180,
+  "y": 100,
+  "wires": [
+   [
+    "plat_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gi_state",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "home/+/+/state",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 150,
+  "wires": [
+   [
+    "gw_fn"
+   ]
+  ]
+ },
+ {
+  "id": "pi_state",
+  "type": "mqtt in",
+  "z": "tab_plat",
+  "name": "",
+  "topic": "cloud/home/+/+/state",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 180,
+  "y": 150,
+  "wires": [
+   [
+    "plat_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gi_event",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "home/+/+/event",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 200,
+  "wires": [
+   [
+    "gw_fn"
+   ]
+  ]
+ },
+ {
+  "id": "pi_event",
+  "type": "mqtt in",
+  "z": "tab_plat",
+  "name": "",
+  "topic": "cloud/home/+/+/event",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 180,
+  "y": 200,
+  "wires": [
+   [
+    "plat_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gi_status",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "home/+/+/status",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 160,
+  "y": 250,
+  "wires": [
+   [
+    "gw_fn"
+   ]
+  ]
+ },
+ {
+  "id": "pi_status",
+  "type": "mqtt in",
+  "z": "tab_plat",
+  "name": "",
+  "topic": "cloud/home/+/+/status",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 180,
+  "y": 250,
+  "wires": [
+   [
+    "plat_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gw_fn",
+  "type": "function",
+  "z": "tab_gw",
+  "name": "Valider + received_at",
+  "func": "const parts = msg.topic.split('/');            // home, piece, appareil, canal\nconst channel = parts[3];\nlet obj;\ntry { obj = JSON.parse(msg.payload); }\ncatch (e) { node.warn('JSON invalide rejeté : ' + msg.topic); node.status({fill:'red',shape:'ring',text:'JSON invalide'}); return null; }\nif (!obj || typeof obj !== 'object' || !obj.id || !obj.values || typeof obj.values !== 'object') {\n  node.warn('Message incomplet rejeté : ' + msg.topic); return null;\n}\nif (parts[2] === 'rfid') {\n  node.warn('UID brut non transmis : le hachage HMAC viendra avec la vraie passerelle');\n  return null;\n}\nobj.received_at = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');\nmsg.topic = 'cloud/' + msg.topic;\nmsg.payload = JSON.stringify(obj);\nmsg.qos = (channel === 'telemetry') ? 0 : 1;\nmsg.retain = (channel === 'state' || channel === 'status');\nnode.status({fill:'green',shape:'dot',text: parts[1] + '/' + parts[2] + '/' + channel});\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 150,
+  "wires": [
+   [
+    "gw_out"
+   ]
+  ]
+ },
+ {
+  "id": "gw_out",
+  "type": "mqtt out",
+  "z": "tab_gw",
+  "name": "vers cloud/home/...",
+  "topic": "",
+  "qos": "",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker_local",
+  "x": 680,
+  "y": 150,
+  "wires": []
+ },
+ {
+  "id": "gc_in",
+  "type": "mqtt in",
+  "z": "tab_gw",
+  "name": "",
+  "topic": "cloud/home/+/+/cmd",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker_local",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 180,
+  "y": 400,
+  "wires": [
+   [
+    "gc_fn"
+   ]
+  ]
+ },
+ {
+  "id": "gc_fn",
+  "type": "function",
+  "z": "tab_gw",
+  "name": "Relayer la commande",
+  "func": "try {\n  const o = JSON.parse(msg.payload);\n  if (!o || typeof o.values !== 'object' || o.values === null) throw new Error('incomplet');\n} catch (e) {\n  node.warn('Commande invalide ignorée : ' + msg.topic);\n  return null;\n}\nmsg.topic = msg.topic.replace(/^cloud\\//, '');\nmsg.qos = 1;\nmsg.retain = false;\nnode.status({fill:'blue',shape:'dot',text: msg.topic});\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 400,
+  "wires": [
+   [
+    "gc_out"
+   ]
+  ]
+ },
+ {
+  "id": "gc_out",
+  "type": "mqtt out",
+  "z": "tab_gw",
+  "name": "vers home/.../cmd",
+  "topic": "",
+  "qos": "",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker_local",
+  "x": 680,
+  "y": 400,
+  "wires": []
+ },
+ {
+  "id": "plat_fn",
+  "type": "function",
+  "z": "tab_plat",
+  "name": "Choisir la requête SQL",
+  "func": "const parts = msg.topic.split('/');            // cloud, home, piece, appareil, canal\nconst room = parts[2], channel = parts[4];\nconst sqlTime = function (iso) {\n  const d = new Date(iso);\n  if (!iso || isNaN(d.getTime()) || d.getUTCFullYear() < 2020) return null;\n  return d.toISOString().replace('T', ' ').replace('Z', '');\n};\nlet obj;\ntry {\n  obj = JSON.parse(msg.payload);\n  if (!obj || typeof obj !== 'object' || !obj.values) throw new Error('incomplet');\n} catch (e) {\n  node.status({fill:'red',shape:'ring',text:'JSON invalide'});\n  return [[{ topic: \"INSERT INTO events (room, type, severity, message, details) VALUES (?,?,?,?,?)\",\n             payload: [room || 'system', 'invalid_json', 'warning', 'Message JSON invalide rejeté',\n                       JSON.stringify({ topic: msg.topic, raw: String(msg.payload).slice(0, 200) })] }]];\n}\nconst id = obj.id || (room + '-' + parts[3]);\nconst vals = JSON.stringify(obj.values);\nconst now = sqlTime(new Date().toISOString());\nconst recv = sqlTime(obj.received_at) || now;\nconst ts = sqlTime(obj.ts) || recv;          // ts absent ou 1970 : on prend received_at\nconst out = [];\n\nif (channel === 'telemetry') {\n  out.push({ topic: \"INSERT INTO measurements (room, device_id, vals, ts, received_at) VALUES (?,?,?,?,?)\",\n             payload: [room, id, vals, ts, recv] });\n\n} else if (channel === 'state') {\n  out.push({ topic: \"INSERT INTO device_states (device_id, room, reported, reported_at, online) VALUES (?,?,?,?,1) \" +\n                    \"ON DUPLICATE KEY UPDATE reported=VALUES(reported), reported_at=VALUES(reported_at), online=1\",\n             payload: [id, room, vals, recv] });\n  if (obj.cmd_id && String(obj.cmd_id).indexOf('local-') !== 0) {\n    out.push({ topic: \"UPDATE commands SET status='confirmed', confirmed_at=? WHERE cmd_id=? AND status='pending'\",\n               payload: [recv, obj.cmd_id] });\n  }\n\n} else if (channel === 'event') {\n  const type = obj.values.type || 'event';\n  const known = {\n    gas_critical:    ['critical', 'Gaz critique : vanne fermée par l\\'ESP32'],\n    lockout_started: ['warning',  'Verrouillage de la porte démarré'],\n    lockout_ended:   ['info',     'Verrouillage de la porte terminé'],\n    window_opened:   ['info',     'Fenêtre ouverte'],\n    window_closed:   ['info',     'Fenêtre fermée'],\n    ac_paused:       ['info',     'Climatisation en pause'],\n    ac_resumed:      ['info',     'Climatisation reprise'],\n    ac_stopped:      ['info',     'Climatisation arrêtée']\n  };\n  const k = known[type] || ['info', type];\n  out.push({ topic: \"INSERT INTO events (room, device_id, type, severity, message, details, created_at) VALUES (?,?,?,?,?,?,?)\",\n             payload: [room, id, type, k[0], k[1], vals, recv] });\n\n} else if (channel === 'status') {\n  const online = obj.values.online === true;\n  out.push({ topic: \"UPDATE device_states SET online=?\", payload: [online ? 1 : 0] });\n  out.push({ topic: \"INSERT INTO events (room, device_id, type, severity, message, details, created_at) VALUES (?,?,?,?,?,?,?)\",\n             payload: ['system', id, online ? 'device_online' : 'device_offline', online ? 'info' : 'warning',\n                       online ? 'ESP32 en ligne' : 'ESP32 hors ligne', vals, recv] });\n}\nif (out.length === 0) return null;\nnode.status({fill:'green',shape:'dot',text: channel + ' ' + room + '/' + parts[3]});\nreturn [out];\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 440,
+  "y": 150,
+  "wires": [
+   [
+    "plat_db"
+   ]
+  ]
+ },
+ {
+  "id": "plat_db",
+  "type": "mysql",
+  "z": "tab_plat",
+  "mydb": "db_mysql",
+  "name": "Écrire en base",
+  "x": 690,
+  "y": 150,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "plat_catch",
+  "type": "catch",
+  "z": "tab_plat",
+  "name": "",
+  "scope": null,
+  "uncaught": false,
+  "x": 180,
+  "y": 330,
+  "wires": [
+   [
+    "plat_dbg"
+   ]
+  ]
+ },
+ {
+  "id": "plat_dbg",
+  "type": "debug",
+  "z": "tab_plat",
+  "name": "Erreurs base",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "error.message",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 430,
+  "y": 330,
+  "wires": []
+ }
+]

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "author": "Jihane Chouiter",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-mini", "id": "bb1", "top": 85, "left": 93.6, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -67.2, "left": -23.96, "attrs": {} },
+    { "type": "board-mfrc522", "id": "rfid1", "top": -79.45, "left": 185.84, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": -184.4, "left": 163.2, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -209.7,
+      "left": -167.3,
+      "attrs": { "distance": "202" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -67.5,
+      "left": -216.7,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -128.4,
+      "left": 13.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -92.05,
+      "left": -38.4,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 70.2,
+      "left": 325.5,
+      "rotate": 90,
+      "attrs": { "temperature": "29.9", "humidity": "37" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw1",
+      "top": 174.4,
+      "left": 326.9,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 221, "left": 288, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 108.3, "left": -271.4, "attrs": {} },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay2",
+      "top": 181.8,
+      "left": -262.4,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": 191.8,
+      "left": -110.3,
+      "rotate": 180,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -208.8,
+      "left": 107.4,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz2",
+      "top": 24.3,
+      "left": -252.3,
+      "rotate": 270,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "rfid1:SDA", "esp:5", "blue", [ "h-57.6", "v86.4" ] ],
+    [ "rfid1:SCK", "esp:18", "orange", [ "h-19.2", "v67.2" ] ],
+    [ "rfid1:MOSI", "esp:23", "limegreen", [ "h0" ] ],
+    [ "esp:19", "rfid1:MISO", "purple", [ "h19.2", "v-38.4" ] ],
+    [ "rfid1:RST", "esp:22", "white", [ "h-38.4", "v-38.4" ] ],
+    [ "esp:GND.2", "bb1:15t.b", "black", [ "v-19.2", "h115.2", "v163.2" ] ],
+    [ "esp:13", "servo1:PWM", "orange", [ "h-19.05", "v-172.8", "h201.6" ] ],
+    [ "servo1:V+", "bb1:1t.b", "red", [ "h-9.6", "v230.5" ] ],
+    [ "ultrasonic1:VCC", "bb1:1t.d", "red", [ "v0" ] ],
+    [ "ultrasonic1:GND", "bb1:15t.e", "black", [ "v0" ] ],
+    [ "ultrasonic1:TRIG", "esp:27", "green", [ "v0" ] ],
+    [ "ldr1:VCC", "bb1:1t.c", "red", [ "v0" ] ],
+    [ "bb1:1b.f", "bb1:1t.e", "red", [ "v0" ] ],
+    [ "esp:3V3", "bb1:1b.j", "red", [ "h-28.65", "v240" ] ],
+    [ "ldr1:GND", "bb1:17b.j", "black", [ "v172.8", "h384.4" ] ],
+    [ "bb1:17t.e", "bb1:17b.f", "black", [ "v0" ] ],
+    [ "ldr1:AO", "esp:34", "gold", [ "v0" ] ],
+    [ "led1:C", "r1:2", "black", [ "v0" ] ],
+    [ "esp:25", "led1:A", "white", [ "h67.35", "v-134.4" ] ],
+    [ "dht1:VCC", "bb1:1b.g", "red", [ "h-9.6", "v115.2", "h-201.6", "v-57.6" ] ],
+    [ "dht1:GND", "bb1:17b.g", "black", [ "h-19.2", "v28.8" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "h-28.8", "v28.9", "h-182.4", "v-76.8" ] ],
+    [ "relay1:VCC", "bb1:1b.h", "red", [ "h-153.6", "v-57.6" ] ],
+    [ "relay1:GND", "bb1:17b.i", "black", [ "h-48", "v-29.2", "h28.8", "v-28.8" ] ],
+    [ "relay1:IN", "esp:32", "magenta", [ "h-355.2", "v-240.2" ] ],
+    [ "gas1:GND", "bb1:17t.d", "black", [ "h384", "v-20" ] ],
+    [ "gas1:VCC", "bb1:1b.i", "red", [ "h211.2", "v37.5" ] ],
+    [ "esp:VP", "ultrasonic1:ECHO", "cyan", [ "h0" ] ],
+    [ "gas1:AOUT", "esp:35", "yellow", [ "v-19.2", "h134.4", "v-96" ] ],
+    [ "relay2:GND", "bb1:17t.b", "black", [ "h336", "v-105.2" ] ],
+    [ "bb1:1t.a", "bb1:2t.a", "red", [ "v0" ] ],
+    [ "rfid1:3.3V", "bb1:2t.d", "red", [ "h9.6", "v86.4", "h-19.2" ] ],
+    [ "relay2:VCC", "bb1:2t.e", "red", [ "v-28.8", "h249.6" ] ],
+    [ "esp:14", "relay2:IN", "#8f4814", [ "h-134.25", "v134.2" ] ],
+    [ "rgb1:G", "esp:33", "green", [ "v-38.4", "h133.1", "v-211.2" ] ],
+    [ "esp:17", "rgb1:B", "cyan", [ "h19.2", "v19.2", "h-180.8" ] ],
+    [ "r1:1", "esp:GND.1", "black", [ "h-19.2", "v192" ] ],
+    [ "esp:GND.3", "bb1:8t.a", "black", [ "v9.6", "h67.2", "v67.2" ] ],
+    [ "sw1:1", "bb1:8t.d", "black", [ "h0" ] ],
+    [ "esp:16", "sw1:2", "gray", [ "h86.4", "v124.7" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v9.6", "h28.8", "v86.4" ] ],
+    [ "esp:2", "bz1:2", "blue", [ "h-9.6", "v-240" ] ],
+    [ "esp:15", "rgb1:R", "purple", [ "v0" ] ],
+    [ "servo1:GND", "bb1:17t.a", "black", [ "h0" ] ],
+    [ "esp:GND.1", "rgb1:COM", "black", [ "h0" ] ],
+    [ "rfid1:GND", "bb1:17t.c", "black", [ "h48", "v105.6" ] ],
+    [ "esp:GND.1", "bz2:1", "black", [ "h0" ] ],
+    [ "esp:26", "bz2:2", "white", [ "h-9.45", "v-9.6", "h-201.6" ] ]
+  ],
+  "dependencies": {}
+}
