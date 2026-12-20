@@ -59,6 +59,7 @@ platform/                  Plateforme Docker (voir platform/README.md)
   .env.example             Modèle des mots de passe
   mosquitto/               Configuration, pont EMQX (exemple), certificat de l'AC
   nodered/                 Dockerfile, settings.js, flux Node-RED
+  mysql/init.sql           Schéma de la base (créé au premier démarrage)
   simulateur/              Faux objets Python pour tester sans ESP32
 docs/                      Captures et schémas
 ```
