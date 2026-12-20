@@ -15,7 +15,7 @@ Ports : Mosquitto 1884 (interne 1883), Node-RED 1881.
 
 ## Pont EMQX (Wokwi)
 Copier `mosquitto/conf.d/bridge.conf.example` en `bridge.conf`, y mettre le mot de passe reçu en privé (jamais dans git),
-puis `docker compose restart mosquitto`. Si EMQX refuse : décommenter `try_private false`.
+puis `docker compose restart mosquitto`. Le certificat de l’AC (`mosquitto/emqx-ca.crt`) est déjà dans le dépôt.
 
 ## Tests sans ESP32
     python simulateur/fake_devices.py --port 1884                 # objets simulés

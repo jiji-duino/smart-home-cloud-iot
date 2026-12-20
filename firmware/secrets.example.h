@@ -7,14 +7,14 @@
 #define WIFI_PASS   ""
 
 // Broker EMQX Cloud (MQTT sur TLS)
-#define MQTT_HOST   "xxxxxxxx.ala.eu-central-1.emqxsl.com"   // adresse de votre déploiement EMQX
+#define MQTT_HOST   "xxxxxxxx.aka.eu-central-1.emqxsl.com"   // adresse de votre déploiement EMQX
 #define MQTT_PORT   8883
 #define MQTT_USER   "wokwi_user"
 #define MQTT_PASS   "CHANGEZ_MOI"
 #define MQTT_PREFIX "sh"                                     // sujets : sh/home/<piece>/<appareil>/<canal>
 
 // Certificat racine de l'AC d'EMQX (DigiCert Global Root G2, public)
-// Même contenu que platform/mosquitto/certs/emqx-ca.crt
+// Même contenu que platform/mosquitto/emqx-ca.crt
 static const char EMQX_CA_CERT[] = R"EOF(
 -----BEGIN CERTIFICATE-----
 MIIDjjCCAnagAwIBAgIQAzrx5qcRqaC7KGSxHQn65TANBgkqhkiG9w0BAQsFADBh

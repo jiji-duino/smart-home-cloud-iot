@@ -1,18 +1,28 @@
-# Pont Mosquitto local <-> EMQX Cloud
-# Copier en "bridge.conf" (ignoré par git), mettre le vrai mot de passe, puis :
-#   docker compose restart mosquitto
+# Pont MQTT : Mosquitto local <-> EMQX Cloud (Wokwi)
+# Copier ce fichier en bridge.conf (même dossier), puis remplacer l'adresse et le mot de passe de bridge_user.
+# bridge.conf contient un secret : il est dans .gitignore, ne jamais le committer.
 # Mosquitto ne charge que les fichiers *.conf de ce dossier : ce fichier .example est ignoré.
 
 connection emqx
-address xxxxxxxx.ala.eu-central-1.emqxsl.com:8883
-bridge_cafile /mosquitto/config/certs/emqx-ca.crt
-bridge_protocol_version mqttv311
+address xxxxxxxx.aka.eu-central-1.emqxsl.com:8883
+# Identifiant unique par pont : deux ponts avec le même identifiant se déconnectent l'un l'autre
 remote_clientid mosquitto-bridge-01
 remote_username bridge_user
 remote_password CHANGEZ_MOI
+bridge_cafile /mosquitto/config/emqx-ca.crt
+bridge_protocol_version mqttv311
 cleansession true
-# Si EMQX refuse la connexion du pont :
-#try_private false
+# Nécessaire avec EMQX (il refuse sinon la connexion du pont)
+try_private false
 
-# home/... (local)  <->  sh/home/... (EMQX, utilisé par l'ESP32 dans Wokwi)
-topic # both 1 home/ sh/home/
+# EMQX -> local : sh/home/... devient home/...
+topic home/+/+/telemetry in 1 "" sh/
+topic home/+/+/state in 1 "" sh/
+topic home/+/+/event in 1 "" sh/
+topic home/system/esp32/status in 1 "" sh/
+
+# local -> EMQX : home/... devient sh/home/...
+# Canaux listés un par un pour qu'une commande ne rebondisse pas d'un broker à l'autre
+topic home/+/+/cmd out 1 "" sh/
+topic home/system/mode out 1 "" sh/
+topic home/system/settings out 1 "" sh/
